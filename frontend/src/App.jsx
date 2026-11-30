@@ -432,9 +432,8 @@ function App() {
       sharedPanel.querySelectorAll(":scope > .observation-group")
     );
 
-    const splitIndex = Math.ceil(sharedCards.length / 2);
-    const firstPageSharedCards = sharedCards.slice(0, splitIndex);
-    const secondPageSharedCards = sharedCards.slice(splitIndex);
+    // Keep all shared observations together on Page 1.
+    const firstPageSharedCards = sharedCards;
 
     function createPage(className) {
       const page = document.createElement("section");
@@ -474,23 +473,18 @@ function App() {
       page.appendChild(section);
     }
 
-    // PAGE 1: Overview, agent selection, and first shared observations.
+    // PAGE 1: Overview, agent selection, and all shared observations.
     const page1 = createPage("pdf-page-one");
     page1.appendChild(reportHeading.cloneNode(true));
     page1.appendChild(summaryGrid.cloneNode(true));
     page1.appendChild(agentSelectionPanel.cloneNode(true));
     addSharedSection(page1, firstPageSharedCards, false);
 
-    // PAGE 2: Remaining shared observations.
+    // PAGE 2: Observer-specific observations and comparison summary.
     const page2 = createPage("pdf-page-two");
-    addSharedSection(page2, secondPageSharedCards, true);
-
-    // PAGE 3: Observer-specific observations and comparison summary.
-    const page3 = createPage("pdf-page-three");
-    page3.appendChild(observerSpecificPanel.cloneNode(true));
-    page3.appendChild(conclusionPanel.cloneNode(true));
-
-    const printStyles = `
+    page2.appendChild(observerSpecificPanel.cloneNode(true));
+    page2.appendChild(conclusionPanel.cloneNode(true));
+        const printStyles = `
       * {
         box-sizing: border-box !important;
         -webkit-print-color-adjust: exact !important;
@@ -732,7 +726,7 @@ function App() {
         width: 100% !important;
       }
 
-      .pdf-page-three > .panel:last-child {
+      .pdf-page-two > .panel:last-child {
         padding: 8px !important;
         margin-top: 5px !important;
         margin-bottom: 0 !important;
@@ -740,7 +734,7 @@ function App() {
         page-break-inside: avoid !important;
       }
 
-      .pdf-page-three > .panel:last-child p {
+      .pdf-page-two > .panel:last-child p {
         font-size: 8.5pt !important;
         line-height: 1.25 !important;
         margin: 3px 0 !important;
@@ -784,7 +778,6 @@ function App() {
         <body>
           ${page1.outerHTML}
           ${page2.outerHTML}
-          ${page3.outerHTML}
 
           <script>
             window.onload = function () {
@@ -801,7 +794,8 @@ function App() {
     printWindow.document.close();
     setComparisonError("");
   }
-    // ==========================================
+
+  // ==========================================
   // MAIN UI
   // ==========================================
 
@@ -904,8 +898,7 @@ function App() {
           )}
         </div>
       </section>
-
-      {/* ==========================================
+            {/* ==========================================
           NORMAL OBSERVER REPORT
       ========================================== */}
 

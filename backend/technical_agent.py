@@ -15,7 +15,8 @@ TECHNICAL_CATEGORIES = {
             "microservices",
             "monolithic",
             "backend",
-            "frontend"
+            "frontend",
+            "distributed system"
         ],
         "review_question": (
             "Is the system architecture appropriate for "
@@ -23,7 +24,7 @@ TECHNICAL_CATEGORIES = {
         ),
         "recommended_check": (
             "Review component responsibilities, dependencies, "
-            "and architectural design."
+            "service boundaries, and architectural design."
         )
     },
 
@@ -34,7 +35,9 @@ TECHNICAL_CATEGORIES = {
             "endpoint",
             "http",
             "api request",
-            "api response"
+            "api response",
+            "error handling",
+            "input validation"
         ],
         "review_question": (
             "Are the APIs designed and implemented appropriately?"
@@ -53,14 +56,17 @@ TECHNICAL_CATEGORIES = {
             "mysql",
             "postgresql",
             "query",
-            "data storage"
+            "queries",
+            "data storage",
+            "indexing",
+            "repeated database queries"
         ],
         "review_question": (
-            "Is the database design suitable for the application?"
+            "Is the database design and query processing suitable?"
         ),
         "recommended_check": (
             "Review database schema, indexing, query efficiency, "
-            "and data consistency."
+            "caching, and data consistency."
         )
     },
 
@@ -77,7 +83,7 @@ TECHNICAL_CATEGORIES = {
         ),
         "recommended_check": (
             "Review service communication, error handling, "
-            "and integration dependencies."
+            "timeouts, and integration dependencies."
         )
     },
 
@@ -87,7 +93,8 @@ TECHNICAL_CATEGORIES = {
             "cloud",
             "hosting",
             "infrastructure",
-            "deployment"
+            "deployment",
+            "server configuration"
         ],
         "review_question": (
             "Is the infrastructure configured appropriately?"
@@ -104,14 +111,15 @@ TECHNICAL_CATEGORIES = {
             "scalable",
             "load balancing",
             "concurrent users",
-            "high traffic"
+            "high traffic",
+            "increasing workload"
         ],
         "review_question": (
             "Can the system handle increasing workloads?"
         ),
         "recommended_check": (
             "Review load-testing results, resource limits, "
-            "and scaling strategies."
+            "concurrency handling, and scaling strategies."
         )
     },
 
@@ -122,14 +130,17 @@ TECHNICAL_CATEGORIES = {
             "latency",
             "optimization",
             "slow",
-            "throughput"
+            "throughput",
+            "without caching",
+            "no caching",
+            "inefficient queries"
         ],
         "review_question": (
             "Does the application meet its performance requirements?"
         ),
         "recommended_check": (
-            "Measure response times, resource consumption, "
-            "and application bottlenecks."
+            "Measure response times, database query efficiency, "
+            "resource consumption, and application bottlenecks."
         )
     },
 
@@ -138,40 +149,39 @@ TECHNICAL_CATEGORIES = {
             "technology",
             "framework",
             "programming language",
-            "software"
+            "software",
+            "python",
+            "fastapi",
+            "java",
+            "javascript",
+            "react",
+            "node.js"
         ],
         "review_question": (
             "Are the selected technologies suitable for the project?"
         ),
         "recommended_check": (
             "Review technology compatibility, maintainability, "
-            "and project requirements."
+            "security support, and project requirements."
         )
     }
 }
 
 
 # ==================================================
-# 2. TECHNICAL PRIORITY MAPPING
+# 2. DEFAULT TECHNICAL PRIORITY
 # ==================================================
 
 TECHNICAL_PRIORITY = {
 
-    "architecture": "low",
-
-    "api": "medium",
-
-    "database": "medium",
-
-    "integration": "medium",
-
-    "infrastructure": "high",
-
-    "scalability": "high",
-
-    "performance": "medium",
-
-    "technology": "low"
+    "architecture": "informational",
+    "api": "informational",
+    "database": "informational",
+    "integration": "informational",
+    "infrastructure": "informational",
+    "scalability": "informational",
+    "performance": "informational",
+    "technology": "informational"
 
 }
 
@@ -192,10 +202,182 @@ def split_sentences(content: str) -> list:
 
 
 # ==================================================
-# 4. TECHNICAL ANALYSIS AGENT
+# 4. DETECT POTENTIAL TECHNICAL WEAKNESSES
+# ==================================================
+
+def detect_technical_weakness(sentence: str) -> bool:
+
+    weakness_patterns = [
+
+        r"\bwithout\b",
+        r"\bno\b",
+        r"\bnot\b",
+        r"\bslow\b",
+        r"\bpoor\b",
+        r"\binconsistent\b",
+        r"\binefficient\b",
+        r"\bfailed\b",
+        r"\bfails\b",
+        r"\bcannot\b",
+        r"\bunable\b",
+        r"\bdoes not\b",
+        r"\bdoesn't\b",
+        r"\bmissing\b",
+        r"\bexcessive\b",
+        r"\brepeated\b",
+        r"\boverloaded\b",
+        r"\bunavailable\b",
+        r"\bunstable\b",
+        r"\bhigh latency\b",
+        r"\blong response time\b"
+
+    ]
+
+    sentence_lower = sentence.lower()
+
+    return any(
+        re.search(pattern, sentence_lower)
+        for pattern in weakness_patterns
+    )
+
+
+# ==================================================
+# 5. CLASSIFY TECHNICAL PRIORITY
+# ==================================================
+
+def classify_technical_priority(
+    sentence: str,
+    matched_categories: list
+) -> str:
+
+    sentence_lower = sentence.lower()
+
+    is_weakness = detect_technical_weakness(sentence)
+
+    if not is_weakness:
+
+        return "informational"
+
+    # High priority indicators
+    high_priority_patterns = [
+        r"\bslow response times under high traffic\b",
+
+        r"\bcannot handle\b",
+        r"\bunable to handle\b",
+        r"\bapplication crashes\b",
+        r"\bsystem crashes\b",
+        r"\bservice unavailable\b",
+        r"\bsevere performance\b",
+        r"\bcritical failure\b",
+        r"\bcomplete failure\b",
+        r"\bvery high latency\b"
+
+    ]
+
+    if any(
+        re.search(pattern, sentence_lower)
+        for pattern in high_priority_patterns
+    ):
+
+        return "high"
+
+    # Medium priority indicators
+    medium_priority_patterns = [
+        r"\bslow response\b",
+
+        r"\bwithout caching\b",
+        r"\bno caching\b",
+        r"\brepeated database queries\b",
+        r"\bslow response\b",
+        r"\bslow response times\b",
+        r"\binconsistent error handling\b",
+        r"\binefficient queries\b",
+        r"\bpoor performance\b",
+        r"\bhigh latency\b",
+        r"\bexcessive resource usage\b"
+
+    ]
+
+    if any(
+        re.search(pattern, sentence_lower)
+        for pattern in medium_priority_patterns
+    ):
+
+        return "medium"
+
+    # Category-based fallback for potential weaknesses
+    if "scalability" in matched_categories:
+
+        return "high"
+
+    if (
+        "performance" in matched_categories
+        or "database" in matched_categories
+        or "api" in matched_categories
+    ):
+
+        return "medium"
+
+    if "infrastructure" in matched_categories:
+
+        return "medium"
+
+    return "low"
+
+
+# ==================================================
+# 6. GENERATE COMBINED REVIEW QUESTION
+# ==================================================
+
+def generate_review_question(matched_categories: list) -> str:
+
+    if len(matched_categories) == 1:
+
+        return TECHNICAL_CATEGORIES[
+            matched_categories[0]
+        ]["review_question"]
+
+    return (
+        "Are the identified technical components working "
+        "together efficiently and meeting system requirements?"
+    )
+
+
+# ==================================================
+# 7. GENERATE COMBINED RECOMMENDATION
+# ==================================================
+
+def generate_recommended_check(matched_categories: list) -> str:
+
+    recommendations = []
+
+    for category in matched_categories:
+
+        recommendation = TECHNICAL_CATEGORIES[
+            category
+        ]["recommended_check"]
+
+        if recommendation not in recommendations:
+
+            recommendations.append(recommendation)
+
+    return " ".join(recommendations)
+
+
+# ==================================================
+# 8. TECHNICAL ANALYSIS AGENT
 # ==================================================
 
 def technical_analysis_agent(content: str) -> dict:
+
+    if not isinstance(content, str) or not content.strip():
+
+        return {
+            "agent": "technical_analysis",
+            "total_findings": 0,
+            "findings": [],
+            "note": "No valid technical content was provided."
+        }
 
     findings = []
 
@@ -230,16 +412,9 @@ def technical_analysis_agent(content: str) -> dict:
         # Generate structured findings
         if matched_categories:
 
-            primary_category = matched_categories[0]
-
-            category_details = TECHNICAL_CATEGORIES[
-                primary_category
-            ]
-
-            # Determine finding priority
-            priority = TECHNICAL_PRIORITY.get(
-                primary_category,
-                "low"
+            priority = classify_technical_priority(
+                sentence,
+                matched_categories
             )
 
             findings.append({
@@ -252,19 +427,18 @@ def technical_analysis_agent(content: str) -> dict:
 
                 "priority": priority,
 
-                "review_question": (
-                    category_details["review_question"]
+                "review_question": generate_review_question(
+                    matched_categories
                 ),
 
-                "recommended_check": (
-                    category_details["recommended_check"]
+                "recommended_check": generate_recommended_check(
+                    matched_categories
                 ),
 
                 "status": "requires_review"
 
             })
 
-    # Return analysis
     return {
 
         "agent": "technical_analysis",
@@ -278,6 +452,7 @@ def technical_analysis_agent(content: str) -> dict:
             "generates preliminary review suggestions. "
             "These findings are not verified technical defects "
             "or confirmed performance issues. Priority levels "
-            "are preliminary category-based assessments."
+            "are preliminary assessments based on detected "
+            "language patterns and technical categories."
         )
     }

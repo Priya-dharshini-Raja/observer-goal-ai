@@ -1,4 +1,3 @@
-
 import re
 from sentence_transformers import SentenceTransformer, util
 
@@ -267,8 +266,6 @@ GOAL_DESCRIPTIONS = {
         "commercial evaluation or usability analysis."
     )
 }
-
-
 # ==================================================
 # 3. LOAD SEMANTIC MODEL
 # ==================================================
@@ -431,6 +428,142 @@ def detect_goals_semantic(user_query):
 # 7. HYBRID GOAL DETECTION
 # ==================================================
 
+def is_goal_explicitly_excluded(user_query, goal):
+    """
+    Detect whether a goal is explicitly excluded
+    from the requested analysis.
+    """
+
+    query = re.sub(r"\s+", " ", user_query.lower()).strip()
+
+    goal_terms = {
+        "security": r"security|cybersecurity",
+        "technical": r"technical|performance|architecture|engineering",
+        "business": r"business|revenue|profitability|commercial",
+        "user_experience": r"user experience|customer experience|usability|ux"
+    }
+
+    terms = goal_terms.get(goal, goal)
+
+    exclusion_patterns = [
+        rf"\b(?:do not|don't|avoid|skip|exclude|not required)\b"
+        rf"[^.!?;]*\b(?:{terms})\b",
+
+        rf"\b(?:{terms})\b[^.!?;]*"
+        rf"\b(?:outside the scope|out of scope|not in scope|excluded)\b",
+
+        rf"\b(?:outside the scope|out of scope|not in scope)\b"
+        rf"[^.!?;]*\b(?:{terms})\b"
+    ]
+
+    return any(
+        re.search(pattern, query)
+        for pattern in exclusion_patterns
+    )
+
+
+def has_explicit_goal_objective(user_query, goal):
+    """
+    Check whether the query explicitly requests
+    an analysis objective for the specified goal.
+    """
+
+    query = re.sub(r"\s+", " ", user_query.lower()).strip()
+
+    if is_goal_explicitly_excluded(query, goal):
+        return False
+
+    objective_patterns = {
+
+        "security": [
+            r"\bsecurity audit\b",
+            r"\banalyze security\b",
+            r"\banalyse security\b",
+            r"\bevaluate security\b",
+            r"\bsecurity assessment\b",
+            r"\bsecurity analysis\b",
+            r"\binvestigate security\b",
+            r"\bidentify security vulnerabilities\b",
+            r"\bperform a security review\b",
+            r"\bsecurity vulnerabilities\b",
+            r"\bsecurity risks\b"
+        ],
+
+        "technical": [
+            r"\btechnical analysis\b",
+            r"\banalyze technical\b",
+            r"\banalyse technical\b",
+            r"\bevaluate technical\b",
+            r"\btechnical assessment\b",
+            r"\bevaluate system architecture\b",
+            r"\banalyze system architecture\b",
+            r"\banalyse system architecture\b",
+            r"\bevaluate scalability\b",
+            r"\banalyze scalability\b",
+            r"\bevaluate api performance\b",
+            r"\btechnical review\b",
+            r"\bevaluate system performance\b",
+            r"\btechnical perspective\b",
+r"\btechnical perspectives\b",
+r"\btechnical\s*,\s*business\b"
+        ],
+
+        "business": [
+            r"\bbusiness analysis\b",
+            r"\banalyze business\b",
+            r"\banalyse business\b",
+            r"\bevaluate business\b",
+            r"\bbusiness assessment\b",
+            r"\banalyze revenue\b",
+            r"\banalyse revenue\b",
+            r"\bevaluate profitability\b",
+            r"\bbusiness opportunities\b",
+            r"\bmarket analysis\b",
+            r"\bbusiness review\b",
+            r"\bevaluate business revenue\b",
+            r"\brevenue opportunities\b",
+            r"\bbusiness growth\b",
+            r"\bbusiness perspective\b",
+            r"\bbusiness perspectives\b",
+            r"\bbusiness risks?\b",
+            r"\bcustomer trust\b",
+            r"\boperational risks?\b",
+            r"\boperational impact\b",
+            r"\boperational issues\b",
+            r"\bcustomer complaints\b",
+        ],
+
+        "user_experience": [
+            r"\buser experience analysis\b",
+            r"\banalyze user experience\b",
+            r"\banalyse user experience\b",
+            r"\bevaluate user experience\b",
+            r"\bux analysis\b",
+            r"\bux assessment\b",
+            r"\bevaluate usability\b",
+            r"\banalyze usability\b",
+            r"\banalyse usability\b",
+            r"\bevaluate navigation\b",
+            r"\binterface evaluation\b",
+            r"\busability assessment\b",
+            r"\bcustomer experience\b",
+            r"\banalyze customer experience\b",
+            r"\banalyse customer experience\b",
+            r"\bwebsite usability\b",
+            r"\bevaluate website usability\b",
+            r"\buser[- ]experience perspective\b",
+r"\buser[- ]experience perspectives\b"
+        ]
+    }
+
+    patterns = objective_patterns.get(goal, [])
+
+    return any(
+        re.search(pattern, query)
+        for pattern in patterns
+    )
+
+
 def detect_goals_hybrid(user_query):
 
     keyword_result = detect_goals_keyword(user_query)
@@ -439,9 +572,27 @@ def detect_goals_hybrid(user_query):
 
     goals = list(GOAL_DESCRIPTIONS.keys())
 
-    keyword_scores = keyword_result["keyword_scores"]
+    keyword_scores = dict(keyword_result["keyword_scores"])
 
     semantic_scores = semantic_result["semantic_scores"]
+
+    specialized_goals = [
+        "security",
+        "business",
+        "technical",
+        "user_experience"
+    ]
+
+    # Remove explicitly excluded goals.
+    excluded_goals = set()
+
+    for goal in specialized_goals:
+
+        if is_goal_explicitly_excluded(user_query, goal):
+
+            excluded_goals.add(goal)
+
+            keyword_scores[goal] = 0
 
     total_keywords = sum(keyword_scores.values())
 
@@ -528,8 +679,7 @@ def detect_goals_hybrid(user_query):
                 goal: 0.0 for goal in goals
             }
         }
-
-    # --------------------------------------------------
+        # --------------------------------------------------
     # 7.2 NORMALIZE KEYWORD SCORES
     # --------------------------------------------------
 
@@ -574,6 +724,9 @@ def detect_goals_hybrid(user_query):
         score = semantic_scores[goal]
 
         confidence = max(0.0, score)
+
+        if goal in excluded_goals:
+            confidence = 0.0
 
         semantic_confidence[goal] = confidence
 
@@ -623,8 +776,8 @@ def detect_goals_hybrid(user_query):
     else:
 
         primary_goal = max(
-            semantic_scores,
-            key=semantic_scores.get
+            semantic_confidence,
+            key=semantic_confidence.get
         )
 
         # General is selected when its semantic score
@@ -644,16 +797,24 @@ def detect_goals_hybrid(user_query):
 
     else:
 
+        # Always retain the primary goal.
+        selected_goals[primary_goal] = hybrid_scores[primary_goal]
+
+        # Secondary agents require keyword evidence
+        # and an explicit objective.
         for goal in specialized_goals:
+
+            if goal == primary_goal:
+                continue
 
             has_keyword = keyword_scores[goal] > 0
 
-            has_semantic_support = (
-                semantic_scores[goal]
-                >= highest_specialized - 0.10
+            has_explicit_objective = has_explicit_goal_objective(
+                user_query,
+                goal
             )
 
-            if has_keyword or has_semantic_support:
+            if has_keyword and has_explicit_objective:
 
                 selected_goals[goal] = hybrid_scores[goal]
 

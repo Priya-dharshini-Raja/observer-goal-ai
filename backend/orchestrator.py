@@ -10,6 +10,7 @@ from ux_agent import ux_analysis_agent
 def adaptive_analysis(content: str, user_query: str) -> dict:
     """
     Detect the observer's goal and execute relevant specialized agents.
+    Handles individual agent failures without stopping other agents.
     """
 
     # Step 1: Detect observer goal
@@ -37,41 +38,50 @@ def adaptive_analysis(content: str, user_query: str) -> dict:
             if goal in agents and weight > 0
         ]
 
-    # Step 4: Execute selected agents
+    # Step 4: Execute selected agents safely
     results = []
+    agent_errors = []
 
     if selected_agents:
 
         if primary_goal == "general":
             agent_weight = 1.0 / len(selected_agents)
-
-            for goal, agent_function in selected_agents:
-
-                agent_result = agent_function(content)
-
-                results.append({
-                    "goal": goal,
-                    "goal_weight": agent_weight,
-                    "analysis": agent_result,
-                })
-
         else:
-            for goal, agent_function in selected_agents:
+            agent_weight = None
 
-                weight = goal_weights[goal]
+        for goal, agent_function in selected_agents:
 
+            weight = (
+                agent_weight
+                if primary_goal == "general"
+                else goal_weights[goal]
+            )
+
+            try:
                 agent_result = agent_function(content)
 
                 results.append({
                     "goal": goal,
                     "goal_weight": weight,
                     "analysis": agent_result,
+                    "status": "success",
+                })
+
+            except Exception as error:
+                agent_errors.append({
+                    "goal": goal,
+                    "agent": goal,
+                    "error": str(error),
+                    "status": "failed",
                 })
 
     # Step 5: Return adaptive analysis
     return {
         "goal_detection": goal_result,
         "selected_agent_count": len(selected_agents),
+        "successful_agent_count": len(results),
+        "failed_agent_count": len(agent_errors),
+        "agent_errors": agent_errors,
         "analysis_results": results,
     }
 
@@ -146,7 +156,6 @@ def generate_observer_report(adaptive_result: dict) -> dict:
                     "matched_keywords", []
                 ),
 
-                # New: Include finding priority
                 "priority": finding.get("priority", "medium"),
 
                 "review_question": finding.get("review_question"),
@@ -189,8 +198,7 @@ def generate_observer_report(adaptive_result: dict) -> dict:
         if finding["goal"] not in group["goals"]:
             group["goals"].append(finding["goal"])
 
-        # Preserve the complete individual agent finding,
-        # including its priority.
+        # Preserve the complete individual agent finding
         group["perspectives"].append(finding)
 
         for keyword in finding["matched_keywords"]:
@@ -226,4 +234,14 @@ def generate_observer_report(adaptive_result: dict) -> dict:
         "total_finding_groups": len(finding_groups),
         "findings": all_findings,
         "finding_groups": finding_groups,
+        "successful_agent_count": adaptive_result.get(
+            "successful_agent_count",
+            len(analysis_results)
+        ),
+        "failed_agent_count": adaptive_result.get(
+            "failed_agent_count", 0
+        ),
+        "agent_errors": adaptive_result.get(
+            "agent_errors", []
+        ),
     }

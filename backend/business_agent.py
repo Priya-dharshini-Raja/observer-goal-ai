@@ -192,6 +192,94 @@ BUSINESS_CATEGORIES = {
             "expected returns, and financial risks."
         ),
     },
+
+    # NEW CATEGORY 1: CUSTOMER TRUST
+
+    "customer_trust": {
+        "keywords": [
+            "customer trust",
+            "customers trust",
+            "trust loss",
+            "losing trust",
+            "loss of trust",
+            "brand reputation",
+            "reputation damage",
+            "reputational damage",
+            "data breach",
+            "customer confidence",
+            "brand image",
+            "public trust",
+        ],
+        "review_question": (
+            "Could the identified issue affect customer trust "
+            "or the business reputation?"
+        ),
+        "recommended_check": (
+            "Review customer confidence, data protection practices, "
+            "reputation risks, customer communication, and trust recovery measures."
+        ),
+    },
+
+    # NEW CATEGORY 2: OPERATIONAL RISK
+
+    "operational_risk": {
+        "keywords": [
+            "operational risk",
+            "service disruption",
+            "service unavailable",
+            "service unavailability",
+            "system downtime",
+            "downtime",
+            "outage",
+            "application unavailable",
+            "website unavailable",
+            "service interruption",
+            "operational continuity",
+            "business continuity",
+            "peak business hours",
+            "business disruption",
+            "becomes unavailable",
+            "frequently unavailable",
+            "frequently becomes unavailable",
+            "application unavailable",
+            "service unavailability",
+            "service unavailable"
+        ],
+        "review_question": (
+            "Could the identified issue disrupt normal business operations?"
+        ),
+        "recommended_check": (
+            "Review service availability, downtime frequency, "
+            "business continuity plans, recovery procedures, "
+            "and operational impact."
+        ),
+    },
+
+    # NEW CATEGORY 3: BUSINESS RISK
+
+    "business_risk": {
+        "keywords": [
+            "business risk",
+            "financial risk",
+            "regulatory impact",
+            "legal impact",
+            "reputational risk",
+            "compliance risk",
+            "operational impact",
+            "financial impact",
+            "business impact",
+            "security incident",
+            "fraud risk",
+        ],
+        "review_question": (
+            "What potential business risks could arise from the identified issue?"
+        ),
+        "recommended_check": (
+            "Review financial exposure, regulatory obligations, "
+            "reputational consequences, compliance requirements, "
+            "and business risk mitigation."
+        ),
+    },
 }
 
 
@@ -202,104 +290,220 @@ BUSINESS_CATEGORIES = {
 BUSINESS_PRIORITY = {
 
     "revenue": "high",
-
     "profitability": "high",
-
     "market_analysis": "low",
-
     "business_growth": "medium",
-
     "business_model": "medium",
-
     "pricing": "medium",
-
     "sales": "high",
-
     "investment": "medium",
+
+    "customer_trust": "high",
+    "operational_risk": "high",
+    "business_risk": "high",
 
 }
 
 
 # ==================================================
-# 3. SENTENCE PROCESSING
+# 3. SENTENCE AND OBSERVATION PROCESSING
 # ==================================================
 
 def split_sentences(content: str) -> list:
-    """Split content into individual sentences."""
+    """Split content into independent business observations."""
 
-    return [
-        sentence.strip()
-        for sentence in re.split(r"(?<=[.!?])\s+", content)
-        if sentence.strip()
-    ]
+    sentences = re.split(r"(?<=[.!?])\s+", content)
+
+    verbs = (
+        r"experienced|experiences|reported|reports|"
+        r"shows|showed|has|have|had|is|are|was|were|"
+        r"faces|faced|facing|increased|increases|"
+        r"decreased|decreases|declined|declines|"
+        r"lost|loses|losing|becomes|became|"
+        r"remains|remain|continues|continued|"
+        r"causes|caused|affects|affected|"
+        r"reduces|reduced|disrupts|disrupted|"
+        r"fails|failed|cannot|unable"
+    )
+
+    observations = []
+
+    for sentence in sentences:
+
+        sentence = sentence.strip()
+
+        if not sentence:
+            continue
+
+        clauses = re.split(
+            rf",\s*(?:and\s+)?(?={verbs}\b)|"
+            rf"\s+and\s+(?={verbs}\b)",
+            sentence,
+            flags=re.IGNORECASE
+        )
+
+        for clause in clauses:
+
+            clause = clause.strip(" ,;")
+
+            if clause:
+                observations.append(clause)
+
+    return observations
 
 
 # ==================================================
-# 4. BUSINESS ANALYSIS AGENT
+# 4. FIND MATCHED BUSINESS CATEGORIES
+# ==================================================
+
+def detect_business_categories(sentence: str) -> tuple:
+
+    sentence_lower = sentence.lower()
+
+    matched_categories = []
+    matched_keywords = []
+
+    for category, details in BUSINESS_CATEGORIES.items():
+
+        category_matches = [
+            keyword
+            for keyword in details["keywords"]
+            if re.search(
+                r"(?<!\w)" + re.escape(keyword) + r"(?!\w)",
+                sentence_lower
+            )
+        ]
+
+        if category_matches:
+
+            matched_categories.append(category)
+
+            matched_keywords.extend(category_matches)
+
+    return matched_categories, matched_keywords
+
+
+# ==================================================
+# 5. GENERATE BUSINESS PRIORITY
+# ==================================================
+
+def classify_business_priority(matched_categories: list) -> str:
+
+    priority_order = {
+        "informational": 0,
+        "low": 1,
+        "medium": 2,
+        "high": 3,
+        "critical": 4,
+    }
+
+    priorities = [
+        BUSINESS_PRIORITY.get(category, "low")
+        for category in matched_categories
+    ]
+
+    return max(
+        priorities,
+        key=lambda value: priority_order.get(value, 0)
+    )
+
+
+# ==================================================
+# 6. GENERATE REVIEW QUESTION
+# ==================================================
+
+def generate_business_review_question(
+    matched_categories: list
+) -> str:
+
+    if len(matched_categories) == 1:
+
+        return BUSINESS_CATEGORIES[
+            matched_categories[0]
+        ]["review_question"]
+
+    return (
+        "How do the identified business factors affect "
+        "financial performance, customer relationships, "
+        "and operational sustainability?"
+    )
+
+
+# ==================================================
+# 7. GENERATE RECOMMENDATIONS
+# ==================================================
+
+def generate_business_recommendations(
+    matched_categories: list
+) -> str:
+
+    recommendations = []
+
+    for category in matched_categories:
+
+        recommendation = BUSINESS_CATEGORIES[
+            category
+        ]["recommended_check"]
+
+        if recommendation not in recommendations:
+
+            recommendations.append(recommendation)
+
+    return " ".join(recommendations)
+
+
+# ==================================================
+# 8. BUSINESS ANALYSIS AGENT
 # ==================================================
 
 def business_analysis_agent(content: str) -> dict:
     """Identify business information and generate review suggestions."""
 
+    if not isinstance(content, str) or not content.strip():
+
+        return {
+            "agent": "business_analysis",
+            "total_findings": 0,
+            "findings": [],
+            "note": "No valid business content was provided."
+        }
+
     findings = []
 
     for sentence in split_sentences(content):
 
-        sentence_lower = sentence.lower()
+        matched_categories, matched_keywords = (
+            detect_business_categories(sentence)
+        )
 
-        matched_categories = []
-        matched_keywords = []
+        if not matched_categories:
+            continue
 
-        # Identify matching business categories
-        for category, details in BUSINESS_CATEGORIES.items():
+        priority = classify_business_priority(
+            matched_categories
+        )
 
-            category_matches = [
-                keyword
-                for keyword in details["keywords"]
-                if re.search(
-                    r"(?<!\w)" + re.escape(keyword) + r"(?!\w)",
-                    sentence_lower
-                )
-            ]
+        findings.append({
 
-            if category_matches:
+            "observation": sentence,
 
-                matched_categories.append(category)
+            "business_area": matched_categories,
 
-                matched_keywords.extend(category_matches)
+            "matched_keywords": matched_keywords,
 
-        # Generate structured findings
-        if matched_categories:
+            "priority": priority,
 
-            primary_category = matched_categories[0]
+            "review_question": generate_business_review_question(
+                matched_categories
+            ),
 
-            primary_details = BUSINESS_CATEGORIES[primary_category]
+            "recommended_check": generate_business_recommendations(
+                matched_categories
+            ),
 
-            # Determine preliminary finding priority
-            priority = BUSINESS_PRIORITY.get(
-                primary_category,
-                "low"
-            )
+            "status": "requires_review",
 
-            findings.append({
-
-                "observation": sentence,
-
-                "business_area": matched_categories,
-
-                "matched_keywords": matched_keywords,
-
-                "priority": priority,
-
-                "review_question": primary_details["review_question"],
-
-                "recommended_check": (
-                    primary_details["recommended_check"]
-                ),
-
-                "status": "requires_review",
-
-            })
+        })
 
     return {
 
@@ -313,7 +517,8 @@ def business_analysis_agent(content: str) -> dict:
             "The agent identifies business-related information and "
             "generates preliminary review suggestions. These findings "
             "are not verified business conclusions or financial assessments. "
-            "Priority levels are preliminary category-based assessments."
+            "Priority levels are preliminary category-based assessments "
+            "and require human review."
         ),
 
     }
