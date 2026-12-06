@@ -1,15 +1,15 @@
 {
     "dataset": "new_manually_curated_independent_test",
     "total_queries": 200,
-    "correct_predictions": 198,
-    "incorrect_predictions": 2,
-    "accuracy_percentage": 99.0,
-    "macro_precision": 0.9905,
-    "macro_recall": 0.99,
-    "macro_f1_score": 0.9901,
-    "weighted_precision": 0.9905,
-    "weighted_recall": 0.99,
-    "weighted_f1_score": 0.9901,
+    "correct_predictions": 195,
+    "incorrect_predictions": 5,
+    "accuracy_percentage": 97.5,
+    "macro_precision": 0.9756,
+    "macro_recall": 0.975,
+    "macro_f1_score": 0.975,
+    "weighted_precision": 0.9756,
+    "weighted_recall": 0.975,
+    "weighted_f1_score": 0.975,
     "categories": [
         "security",
         "business",
@@ -26,83 +26,83 @@
     },
     "confusion_matrix": [
         [
+            38,
+            1,
+            0,
+            1,
+            0
+        ],
+        [
+            0,
+            40,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
             39,
-            0,
-            0,
             1,
             0
         ],
         [
             0,
-            40,
             0,
             0,
-            0
-        ],
-        [
-            0,
-            0,
-            40,
-            0,
-            0
+            38,
+            2
         ],
         [
             0,
             0,
             0,
-            40,
-            0
-        ],
-        [
             0,
-            0,
-            0,
-            1,
-            39
+            40
         ]
     ],
     "classification_report": {
         "security": {
             "precision": 1.0,
-            "recall": 0.975,
-            "f1-score": 0.9873417721518988,
+            "recall": 0.95,
+            "f1-score": 0.9743589743589743,
             "support": 40.0
         },
         "business": {
-            "precision": 1.0,
+            "precision": 0.975609756097561,
             "recall": 1.0,
-            "f1-score": 1.0,
+            "f1-score": 0.9876543209876543,
             "support": 40.0
         },
         "technical": {
             "precision": 1.0,
-            "recall": 1.0,
-            "f1-score": 1.0,
+            "recall": 0.975,
+            "f1-score": 0.9873417721518988,
             "support": 40.0
         },
         "user_experience": {
+            "precision": 0.95,
+            "recall": 0.95,
+            "f1-score": 0.95,
+            "support": 40.0
+        },
+        "general": {
             "precision": 0.9523809523809523,
             "recall": 1.0,
             "f1-score": 0.975609756097561,
             "support": 40.0
         },
-        "general": {
-            "precision": 1.0,
-            "recall": 0.975,
-            "f1-score": 0.9873417721518988,
-            "support": 40.0
-        },
-        "accuracy": 0.99,
+        "accuracy": 0.975,
         "macro avg": {
-            "precision": 0.9904761904761905,
-            "recall": 0.99,
-            "f1-score": 0.9900586600802717,
+            "precision": 0.9755981416957027,
+            "recall": 0.975,
+            "f1-score": 0.9749929647192177,
             "support": 200.0
         },
         "weighted avg": {
-            "precision": 0.9904761904761905,
-            "recall": 0.99,
-            "f1-score": 0.9900586600802719,
+            "precision": 0.9755981416957027,
+            "recall": 0.975,
+            "f1-score": 0.9749929647192177,
             "support": 200.0
         }
     },
@@ -113,8 +113,7 @@
             "expected_goal": "security",
             "predicted_goal": "security",
             "goal_weights": {
-                "security": 0.8,
-                "business": 0.2
+                "security": 1.0
             },
             "correct": true
         },
@@ -144,8 +143,7 @@
             "expected_goal": "security",
             "predicted_goal": "security",
             "goal_weights": {
-                "security": 0.6,
-                "user_experience": 0.4
+                "security": 1.0
             },
             "correct": true
         },
@@ -165,9 +163,7 @@
             "expected_goal": "security",
             "predicted_goal": "security",
             "goal_weights": {
-                "security": 0.44,
-                "business": 0.32,
-                "technical": 0.24
+                "security": 1.0
             },
             "correct": true
         },
@@ -197,8 +193,7 @@
             "expected_goal": "security",
             "predicted_goal": "security",
             "goal_weights": {
-                "security": 0.58,
-                "user_experience": 0.42
+                "security": 1.0
             },
             "correct": true
         },
@@ -218,8 +213,7 @@
             "expected_goal": "security",
             "predicted_goal": "security",
             "goal_weights": {
-                "security": 0.55,
-                "technical": 0.45
+                "security": 1.0
             },
             "correct": true
         },
@@ -247,12 +241,9 @@
             "id": 14,
             "query": "The website accepts file uploads without checking their contents. What could go wrong?",
             "expected_goal": "security",
-            "predicted_goal": "user_experience",
+            "predicted_goal": "business",
             "goal_weights": {
-                "security": 0.23,
-                "business": 0.27,
-                "technical": 0.18,
-                "user_experience": 0.32
+                "business": 1.0
             },
             "correct": false
         },
@@ -282,8 +273,7 @@
             "expected_goal": "security",
             "predicted_goal": "security",
             "goal_weights": {
-                "security": 0.56,
-                "technical": 0.44
+                "security": 1.0
             },
             "correct": true
         },
@@ -303,8 +293,7 @@
             "expected_goal": "security",
             "predicted_goal": "security",
             "goal_weights": {
-                "security": 0.86,
-                "technical": 0.14
+                "security": 1.0
             },
             "correct": true
         },
@@ -322,12 +311,11 @@
             "id": 21,
             "query": "A user can view another person's order by editing a request parameter. Identify the issue.",
             "expected_goal": "security",
-            "predicted_goal": "security",
+            "predicted_goal": "user_experience",
             "goal_weights": {
-                "security": 0.57,
-                "user_experience": 0.43
+                "user_experience": 1.0
             },
-            "correct": true
+            "correct": false
         },
         {
             "id": 22,
@@ -395,8 +383,7 @@
             "expected_goal": "security",
             "predicted_goal": "security",
             "goal_weights": {
-                "security": 0.67,
-                "technical": 0.33
+                "security": 1.0
             },
             "correct": true
         },
@@ -466,8 +453,7 @@
             "expected_goal": "security",
             "predicted_goal": "security",
             "goal_weights": {
-                "security": 0.85,
-                "technical": 0.15
+                "security": 1.0
             },
             "correct": true
         },
@@ -477,8 +463,7 @@
             "expected_goal": "security",
             "predicted_goal": "security",
             "goal_weights": {
-                "security": 0.56,
-                "user_experience": 0.44
+                "security": 1.0
             },
             "correct": true
         },
@@ -678,9 +663,7 @@
             "expected_goal": "business",
             "predicted_goal": "business",
             "goal_weights": {
-                "business": 0.71,
-                "technical": 0.14,
-                "user_experience": 0.15
+                "business": 1.0
             },
             "correct": true
         },
@@ -690,8 +673,7 @@
             "expected_goal": "business",
             "predicted_goal": "business",
             "goal_weights": {
-                "business": 0.58,
-                "user_experience": 0.42
+                "business": 1.0
             },
             "correct": true
         },
@@ -741,8 +723,7 @@
             "expected_goal": "business",
             "predicted_goal": "business",
             "goal_weights": {
-                "security": 0.17,
-                "business": 0.83
+                "business": 1.0
             },
             "correct": true
         },
@@ -932,8 +913,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "technical": 0.75,
-                "user_experience": 0.25
+                "technical": 1.0
             },
             "correct": true
         },
@@ -943,9 +923,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "business": 0.13,
-                "technical": 0.77,
-                "user_experience": 0.1
+                "technical": 1.0
             },
             "correct": true
         },
@@ -965,10 +943,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.08,
-                "business": 0.07,
-                "technical": 0.83,
-                "user_experience": 0.02
+                "technical": 1.0
             },
             "correct": true
         },
@@ -978,8 +953,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "technical": 0.87,
-                "user_experience": 0.13
+                "technical": 1.0
             },
             "correct": true
         },
@@ -987,14 +961,11 @@
             "id": 86,
             "query": "Would microservices suit this system?",
             "expected_goal": "technical",
-            "predicted_goal": "technical",
+            "predicted_goal": "user_experience",
             "goal_weights": {
-                "security": 0.15,
-                "business": 0.24,
-                "technical": 0.34,
-                "user_experience": 0.27
+                "user_experience": 1.0
             },
-            "correct": true
+            "correct": false
         },
         {
             "id": 87,
@@ -1002,8 +973,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "technical": 0.8,
-                "user_experience": 0.2
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1013,8 +983,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "business": 0.41,
-                "technical": 0.59
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1024,8 +993,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "technical": 0.92,
-                "user_experience": 0.08
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1035,9 +1003,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "business": 0.1,
-                "technical": 0.74,
-                "user_experience": 0.16
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1047,9 +1013,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.08,
-                "business": 0.3,
-                "technical": 0.62
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1059,9 +1023,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "business": 0.05,
-                "technical": 0.89,
-                "user_experience": 0.06
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1071,8 +1033,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.41,
-                "technical": 0.59
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1092,8 +1053,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.17,
-                "technical": 0.83
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1103,10 +1063,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.22,
-                "business": 0.27,
-                "technical": 0.32,
-                "user_experience": 0.19
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1116,8 +1073,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "technical": 0.62,
-                "user_experience": 0.38
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1127,9 +1083,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.21,
-                "business": 0.36,
-                "technical": 0.43
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1139,9 +1093,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.04,
-                "technical": 0.9,
-                "user_experience": 0.06
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1151,8 +1103,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.18,
-                "technical": 0.82
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1162,9 +1113,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "business": 0.03,
-                "technical": 0.85,
-                "user_experience": 0.12
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1174,10 +1123,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.14,
-                "business": 0.15,
-                "technical": 0.63,
-                "user_experience": 0.08
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1187,10 +1133,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.06,
-                "business": 0.07,
-                "technical": 0.74,
-                "user_experience": 0.13
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1230,8 +1173,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "technical": 0.76,
-                "user_experience": 0.24
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1251,9 +1193,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.08,
-                "technical": 0.82,
-                "user_experience": 0.1
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1263,9 +1203,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "business": 0.0,
-                "technical": 0.97,
-                "user_experience": 0.03
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1275,10 +1213,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.13,
-                "business": 0.1,
-                "technical": 0.68,
-                "user_experience": 0.09
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1288,8 +1223,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "technical": 0.77,
-                "user_experience": 0.23
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1299,10 +1233,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.13,
-                "business": 0.13,
-                "technical": 0.58,
-                "user_experience": 0.16
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1312,8 +1243,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "technical": 0.99,
-                "user_experience": 0.01
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1323,9 +1253,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.28,
-                "business": 0.26,
-                "technical": 0.46
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1335,9 +1263,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.12,
-                "technical": 0.84,
-                "user_experience": 0.04
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1357,9 +1283,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "business": 0.1,
-                "technical": 0.75,
-                "user_experience": 0.15
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1369,8 +1293,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "security": 0.17,
-                "technical": 0.83
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1380,8 +1303,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "technical": 0.8,
-                "user_experience": 0.2
+                "technical": 1.0
             },
             "correct": true
         },
@@ -1411,8 +1333,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "security": 0.13,
-                "user_experience": 0.87
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -1442,8 +1363,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "security": 0.38,
-                "user_experience": 0.62
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -1453,8 +1373,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "technical": 0.17,
-                "user_experience": 0.83
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -1504,8 +1423,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "business": 0.02,
-                "user_experience": 0.98
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -1513,11 +1431,11 @@
             "id": 133,
             "query": "How can search help users find information faster?",
             "expected_goal": "user_experience",
-            "predicted_goal": "user_experience",
+            "predicted_goal": "general",
             "goal_weights": {
-                "user_experience": 1.0
+                "general": 1.0
             },
-            "correct": true
+            "correct": false
         },
         {
             "id": 134,
@@ -1525,8 +1443,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "business": 0.49,
-                "user_experience": 0.51
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -1576,8 +1493,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "security": 0.3,
-                "user_experience": 0.7
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -1587,8 +1503,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "technical": 0.4,
-                "user_experience": 0.6
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -1668,9 +1583,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "security": 0.11,
-                "technical": 0.14,
-                "user_experience": 0.75
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -1720,9 +1633,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "business": 0.11,
-                "technical": 0.17,
-                "user_experience": 0.72
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -1732,8 +1643,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "security": 0.02,
-                "user_experience": 0.98
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -1743,8 +1653,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "business": 0.32,
-                "user_experience": 0.68
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -1754,9 +1663,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "business": 0.16,
-                "technical": 0.07,
-                "user_experience": 0.77
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -1774,11 +1681,11 @@
             "id": 158,
             "query": "Visitors leave the homepage without exploring other sections. Why?",
             "expected_goal": "user_experience",
-            "predicted_goal": "user_experience",
+            "predicted_goal": "general",
             "goal_weights": {
-                "user_experience": 1.0
+                "general": 1.0
             },
-            "correct": true
+            "correct": false
         },
         {
             "id": 159,
@@ -1786,8 +1693,7 @@
             "expected_goal": "user_experience",
             "predicted_goal": "user_experience",
             "goal_weights": {
-                "technical": 0.38,
-                "user_experience": 0.62
+                "user_experience": 1.0
             },
             "correct": true
         },
@@ -2125,13 +2031,11 @@
             "id": 193,
             "query": "Explain the relationship between the topics presented.",
             "expected_goal": "general",
-            "predicted_goal": "user_experience",
+            "predicted_goal": "general",
             "goal_weights": {
-                "business": 0.31,
-                "technical": 0.31,
-                "user_experience": 0.38
+                "general": 1.0
             },
-            "correct": false
+            "correct": true
         },
         {
             "id": 194,

@@ -88,7 +88,7 @@ GOAL_KEYWORDS = {
 
     "business": [
         "business", "revenue", "profit", "profitability",
-        "market", "sales", "growth", "customer",
+        "market", "sales", "growth", 
         "business model", "pricing", "investment",
         "financial", "financial sustainability",
         "subscription", "recurring revenue",
@@ -197,7 +197,26 @@ GOAL_KEYWORDS = {
         "interaction simplicity",
         "user friction",
         "friction points",
-        "ease of completing tasks"
+        "ease of completing tasks",
+                # Normal customer perspective
+        "normal customer",
+        "customer perspective",
+        "customer point of view",
+        "customer concerns",
+        "customer needs",
+        "customer satisfaction",
+        "customer trust",
+        "ease of using the application",
+        "convenience",
+        "transaction experience",
+        "banking experience",
+        "customer frustration",
+        "service reliability",
+        "notification reliability",
+        "transaction delays",
+        "confusing transaction history",
+        "unexpected logout",
+        "ease of completing transactions"
     ]
 }
 
@@ -245,15 +264,18 @@ GOAL_DESCRIPTIONS = {
     ),
 
     "user_experience": (
-        "User experience, usability and human-computer interaction evaluation. "
-        "Determine how easily and comfortably people can use an application "
-        "or website. Analyze navigation, accessibility, visual design, "
-        "registration forms, excessive form fields, user effort, task completion, "
-        "interaction flow, loading progress indicators, progress feedback, "
-        "user friction, readability, interface consistency, user satisfaction, "
-        "clear instructions, error messages, feedback messages and ease of use. "
-        "Focus on improving the user's experience when interacting with "
-        "a product, interface or service."
+        "User experience, usability, customer experience and "
+        "human-computer interaction evaluation. Analyze an application "
+        "from the perspective of a normal customer or everyday user. "
+        "Understand customer needs, expectations, satisfaction, trust, "
+        "convenience and frustration when using a product or service. "
+        "Evaluate navigation, accessibility, visual design, registration "
+        "forms, transaction experience, transaction delays, confusing "
+        "transaction history, unexpected logouts, notification reliability, "
+        "service reliability, user effort, task completion, interaction flow, "
+        "readability, interface consistency, clear instructions, error "
+        "messages and ease of use. Focus on how comfortably, confidently "
+        "and effectively customers can use the application."
     ),
 
     "general": (
@@ -486,10 +508,15 @@ def has_explicit_goal_objective(user_query, goal):
             r"\bidentify security vulnerabilities\b",
             r"\bperform a security review\b",
             r"\bsecurity vulnerabilities\b",
-            r"\bsecurity risks\b"
+            r"\bsecurity risks\b",
+            r"\bsecurity researcher\b",
+r"\bsecurity expert\b"
         ],
 
         "technical": [
+            r"\btechnical expert\b",
+r"\btechnical analyst\b",
+r"\bsoftware engineer\b",
             r"\btechnical analysis\b",
             r"\banalyze technical\b",
             r"\banalyse technical\b",
@@ -509,6 +536,8 @@ r"\btechnical\s*,\s*business\b"
         ],
 
         "business": [
+            r"\bbusiness analyst\b",
+r"\bbusiness expert\b",
             r"\bbusiness analysis\b",
             r"\banalyze business\b",
             r"\banalyse business\b",
@@ -552,7 +581,20 @@ r"\btechnical\s*,\s*business\b"
             r"\bwebsite usability\b",
             r"\bevaluate website usability\b",
             r"\buser[- ]experience perspective\b",
-r"\buser[- ]experience perspectives\b"
+            r"\buser[- ]experience perspectives\b",
+            r"\bnormal customer perspective\b",
+            r"\bnormal customer\b",
+            r"\bcustomer perspective\b",
+            r"\bcustomer point of view\b",
+            r"\bcustomer needs\b",
+            r"\bcustomer concerns\b",
+            r"\bcustomer satisfaction\b",
+            r"\bcustomer trust\b",
+            r"\beveryday user perspective\b",
+            r"\banalyze from the customer's perspective\b",
+            r"\banalyse from the customer's perspective\b",
+            r"\banalyze from a customer perspective\b",
+            r"\banalyse from a customer perspective\b",
         ]
     }
 

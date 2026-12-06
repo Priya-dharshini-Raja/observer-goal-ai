@@ -1,4 +1,4 @@
-
+from fastapi import FastAPI, HTTPException
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -189,12 +189,29 @@ def run_adaptive_analysis(request: AdaptiveAnalysisRequest):
 # UNIFIED OBSERVER REPORT
 # --------------------------------------------------
 
+
 @app.post("/observer-report")
 def create_observer_report(request: ObserverReportRequest):
 
+    content = request.content.strip()
+    user_query = request.user_query.strip()
+
+    if not content:
+        raise HTTPException(
+            status_code=422,
+            detail="Content cannot be empty. Please provide application content."
+        )
+
+    if not user_query:
+        raise HTTPException(
+            status_code=422,
+            detail="User query cannot be empty. Please provide an observer goal."
+        )
+
     adaptive_result = adaptive_analysis(
-        request.content,
-        request.user_query
+        content,
+        user_query
     )
 
     return generate_observer_report(adaptive_result)
+

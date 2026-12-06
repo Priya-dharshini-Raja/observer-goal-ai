@@ -47,12 +47,14 @@ function App() {
   // ==========================================
 
   function formatText(value) {
-    if (!value) return "Not available";
-
-    return value
-      .replaceAll("_", " ")
-      .replace(/\b\w/g, (char) => char.toUpperCase());
+  if (value === null || value === undefined || value === "") {
+    return "Not available";
   }
+
+  return String(value)
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
 
   function getImportanceClass(value) {
     const importance = (value || "").toLowerCase();
@@ -220,41 +222,29 @@ function App() {
   // ==========================================
 
   const priorityCounts = (report?.findings || []).reduce(
-    (counts, finding) => {
-      const priority = (finding.priority || "medium").toLowerCase();
+  (counts, finding) => {
+    const priority = (finding.priority || "medium").toLowerCase();
 
-      if (priority === "high") {
-        counts.high++;
-      } else if (priority === "low") {
-        counts.low++;
-      } else {
-        counts.medium++;
-      }
+    if (priority === "high") {
+      counts.high++;
+    } else if (priority === "medium") {
+      counts.medium++;
+    } else if (priority === "low") {
+      counts.low++;
+    } else if (priority === "informational") {
+      counts.informational++;
+    }
 
-      return counts;
-    },
-    { high: 0, medium: 0, low: 0 }
-  );
+    return counts;
+  },
+  { high: 0, medium: 0, low: 0, informational: 0 }
+);
 
-  const totalPriorityFindings =
-    priorityCounts.high +
-    priorityCounts.medium +
-    priorityCounts.low;
-
-  // ==========================================
-  // AGENT CONTRIBUTION
-  // ==========================================
-
-  const agentContributions = Object.entries(
-    report?.agent_summary || {}
-  );
-
-  const totalAgentFindings = agentContributions.reduce(
-    (total, [, details]) =>
-      total + (details.total_findings || 0),
-    0
-  );
-
+const totalPriorityFindings =
+  priorityCounts.high +
+  priorityCounts.medium +
+  priorityCounts.low +
+  priorityCounts.informational;
   const sharedObservationCount = (
     report?.finding_groups || []
   ).filter((group) => group.perspective_count > 1).length;
@@ -265,6 +255,16 @@ function App() {
     (total, group) => total + (group.perspective_count || 0),
     0
   );
+
+  const agentContributions = Object.entries(
+  report?.agent_summary || {}
+);
+
+const totalAgentFindings = agentContributions.reduce(
+  (total, [agent, details]) =>
+    total + (details?.total_findings || 0),
+  0
+);
 
   // ==========================================
   // REUSABLE FINDING BADGES
@@ -1010,6 +1010,20 @@ function App() {
                   %
                 </span>
               </article>
+              <article className="priority-summary-card informational-card">
+                  <p>Informational</p>
+                  <h2>{priorityCounts.informational}</h2>
+                  <span>
+                    {totalPriorityFindings
+                      ? (
+                          (priorityCounts.informational /
+                            totalPriorityFindings) *
+                          100
+                        ).toFixed(1)
+                      : "0.0"}
+                    %
+                  </span>
+                </article>
 
             </div>
 
@@ -1270,14 +1284,26 @@ function App() {
                   {finding.review_question && (
                     <div className="recommendation-block">
                       <strong>Review Question</strong>
-                      <p>{finding.review_question}</p>
+                      {Array.isArray(finding.review_question) ? (
+                        finding.review_question.map((question, index) => (
+                          <p key={index}>{question}</p>
+                        ))
+                      ) : (
+                        <p>{finding.review_question}</p>
+                      )}
                     </div>
                   )}
 
                   {finding.recommended_check && (
                     <div className="recommendation-block">
                       <strong>Recommended Check</strong>
-                      <p>{finding.recommended_check}</p>
+                      {Array.isArray(finding.recommended_check) ? (
+                        finding.recommended_check.map((check, index) => (
+                          <p key={index}>{check}</p>
+                        ))
+                      ) : (
+                        <p>{finding.recommended_check}</p>
+                      )}
                     </div>
                   )}
 
@@ -1394,19 +1420,33 @@ function App() {
                             {formatText(perspective.goal)}
                           </p>
 
-                          {perspective.review_question && (
-                            <p>
-                              <strong>Review Question:</strong>{" "}
-                              {perspective.review_question}
-                            </p>
-                          )}
+                         {perspective.review_question && (
+                          <div>
+                            <strong>Review Question:</strong>
 
-                          {perspective.recommended_check && (
-                            <p>
-                              <strong>Recommended Check:</strong>{" "}
-                              {perspective.recommended_check}
-                            </p>
-                          )}
+                            {Array.isArray(perspective.review_question) ? (
+                              perspective.review_question.map((question, index) => (
+                                <p key={index}>{question}</p>
+                              ))
+                            ) : (
+                              <p>{perspective.review_question}</p>
+                            )}
+                          </div>
+                        )}
+
+                        {perspective.recommended_check && (
+                          <div>
+                            <strong>Recommended Check:</strong>
+
+                            {Array.isArray(perspective.recommended_check) ? (
+                              perspective.recommended_check.map((check, index) => (
+                                <p key={index}>{check}</p>
+                              ))
+                            ) : (
+                              <p>{perspective.recommended_check}</p>
+                            )}
+                          </div>
+                        )}
 
                         </div>
                       )

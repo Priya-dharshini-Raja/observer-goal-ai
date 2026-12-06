@@ -214,6 +214,8 @@ def detect_technical_weakness(sentence: str) -> bool:
         r"\bnot\b",
         r"\bslow\b",
         r"\bpoor\b",
+        r"\bproblems?\b",
+        r"\bincrease(?:s|d)?\b",
         r"\binconsistent\b",
         r"\binefficient\b",
         r"\bfailed\b",
@@ -260,6 +262,7 @@ def classify_technical_priority(
 
     # High priority indicators
     high_priority_patterns = [
+
         r"\bslow response times under high traffic\b",
 
         r"\bcannot handle\b",
@@ -283,12 +286,14 @@ def classify_technical_priority(
 
     # Medium priority indicators
     medium_priority_patterns = [
+
         r"\bslow response\b",
+        r"\bconsistency problems?\b",
+        r"\bresponse times? increase(?:s|d)?\b",
 
         r"\bwithout caching\b",
         r"\bno caching\b",
         r"\brepeated database queries\b",
-        r"\bslow response\b",
         r"\bslow response times\b",
         r"\binconsistent error handling\b",
         r"\binefficient queries\b",

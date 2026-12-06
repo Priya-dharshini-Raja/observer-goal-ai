@@ -312,7 +312,7 @@ BUSINESS_PRIORITY = {
 def split_sentences(content: str) -> list:
     """Split content into independent business observations."""
 
-    sentences = re.split(r"(?<=[.!?])\s+", content)
+    sentences = re.split(r"(?<!Rs\.)(?<=[.!?])\s+", content, flags=re.IGNORECASE)
 
     verbs = (
         r"experienced|experiences|reported|reports|"

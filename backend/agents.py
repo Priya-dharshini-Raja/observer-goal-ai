@@ -18,16 +18,24 @@ SECURITY_CATEGORIES = {
             "two-factor authentication",
             "mfa",
             "otp",
+            "one-time password",
             "login attempts",
             "brute force",
             "brute-force",
             "rate limiting",
             "login rate limiting",
+            "authentication weakness",
+            "authentication weaknesses",
+            "weak authentication",
+            "insecure authentication",
+            "otp security",
+            "otp vulnerability",
         ],
         "review_question": "Are users' identities verified securely?",
         "recommended_check": (
             "Review login mechanisms, password policies, "
-            "multi-factor authentication, and session management."
+            "multi-factor authentication, OTP validation, "
+            "and protection against brute-force attacks."
         ),
     },
 
@@ -35,18 +43,24 @@ SECURITY_CATEGORIES = {
         "keywords": [
             "authorization",
             "permission",
+            "permissions",
             "role-based access",
             "privilege",
+            "privilege escalation",
             "access control",
             "unauthorized access",
+            "unauthorized account access",
+            "unauthorized account usage",
             "broken access control",
+            "access control weakness",
+            "access control vulnerability",
         ],
         "review_question": (
             "Are users restricted to the resources they are allowed to access?"
         ),
         "recommended_check": (
             "Review user roles, permissions, access restrictions, "
-            "and privilege escalation protections."
+            "unauthorized account access, and privilege escalation protections."
         ),
     },
 
@@ -62,15 +76,23 @@ SECURITY_CATEGORIES = {
             "data protection",
             "data security",
             "sensitive data",
+            "sensitive data exposure",
+            "sensitive information exposure",
             "personal information",
+            "personal data exposure",
             "data breach",
+            "data leakage",
+            "data leak",
+            "exposed customer data",
+            "customer information exposure",
         ],
         "review_question": (
             "Is sensitive information adequately protected?"
         ),
         "recommended_check": (
             "Review encryption at rest and in transit, "
-            "data storage practices, and sensitive-data handling."
+            "data storage practices, sensitive-data handling, "
+            "and protection against information exposure."
         ),
     },
 
@@ -79,13 +101,17 @@ SECURITY_CATEGORIES = {
             "password",
             "password hashing",
             "weak password",
+            "weak passwords",
             "password policy",
             "password storage",
             "passwords without encryption",
             "passwords stored without encryption",
+            "passwords are stored without encryption",
             "plaintext password",
             "plain text password",
             "passwords stored in plaintext",
+            "password vulnerability",
+            "password vulnerabilities",
         ],
         "review_question": (
             "Are passwords stored and managed securely?"
@@ -101,11 +127,17 @@ SECURITY_CATEGORIES = {
             "vulnerability",
             "vulnerabilities",
             "security flaw",
+            "security flaws",
             "security weakness",
+            "security weaknesses",
             "sql injection",
             "cross-site scripting",
             "xss",
             "csrf",
+            "security vulnerability",
+            "security vulnerabilities",
+            "exploitable weakness",
+            "exploitable vulnerability",
         ],
         "review_question": (
             "Does the application contain potential security weaknesses?"
@@ -124,6 +156,10 @@ SECURITY_CATEGORIES = {
             "data collection",
             "data sharing",
             "privacy policy",
+            "user consent",
+            "data retention",
+            "unauthorized data sharing",
+            "customer privacy",
         ],
         "review_question": (
             "Is user information collected and handled appropriately?"
@@ -143,6 +179,10 @@ SECURITY_CATEGORIES = {
             "tls",
             "secure connection",
             "network traffic",
+            "unencrypted communication",
+            "insecure connection",
+            "man-in-the-middle",
+            "mitm",
         ],
         "review_question": (
             "Are network communications adequately protected?"
@@ -150,6 +190,59 @@ SECURITY_CATEGORIES = {
         "recommended_check": (
             "Review network configuration, secure protocols, "
             "firewall rules, and communication security."
+        ),
+    },
+
+    "session_management": {
+        "keywords": [
+            "session management",
+            "session hijacking",
+            "session fixation",
+            "session timeout",
+            "session expiration",
+            "session token",
+            "session tokens",
+            "session security",
+            "session vulnerability",
+            "session vulnerabilities",
+            "insecure session",
+            "session handling",
+        ],
+        "review_question": (
+            "Are user sessions created, maintained, and terminated securely?"
+        ),
+        "recommended_check": (
+            "Review session token generation, session expiration, "
+            "secure cookie settings, session termination, "
+            "and protection against session hijacking."
+        ),
+    },
+
+    "transaction_security": {
+        "keywords": [
+            "transaction security",
+            "financial transaction security",
+            "transaction manipulation",
+            "transaction tampering",
+            "unauthorized transactions",
+            "unauthorized transaction",
+            "fraudulent transaction",
+            "transaction fraud",
+            "transaction integrity",
+            "payment manipulation",
+            "fund transfer security",
+            "payment security",
+            "transaction verification",
+            "transaction vulnerability",
+        ],
+        "review_question": (
+            "Are financial transactions protected against unauthorized "
+            "access and manipulation?"
+        ),
+        "recommended_check": (
+            "Review transaction authorization, transaction integrity, "
+            "payment verification, fraud prevention, "
+            "and protection against unauthorized transfers."
         ),
     },
 }
@@ -168,13 +261,16 @@ SECURITY_PRIORITY = {
     "vulnerability": "high",
     "privacy": "medium",
     "network_security": "medium",
+    "session_management": "high",
+    "transaction_security": "high",
 
 }
 
 
 # ==================================================
 # 3. SENTENCE PROCESSING
-# =================================================
+# ==================================================
+
 def split_sentences(content: str) -> list:
     """Split content into independent security observations."""
 
@@ -199,7 +295,7 @@ def split_sentences(content: str) -> list:
         if not sentence:
             continue
 
-        # Split coordinated actions, preserving their original order.
+        # Split coordinated actions while preserving their order.
         clauses = re.split(
             rf",\s*(?:and\s+)?(?={verbs}\b)|"
             rf"\s+and\s+(?={verbs}\b)",
@@ -217,7 +313,6 @@ def split_sentences(content: str) -> list:
     return observations
 
 
-
 # ==================================================
 # 4. FINDING CLASSIFICATION
 # ==================================================
@@ -233,6 +328,7 @@ def classify_security_finding(sentence: str) -> dict:
     matched_categories = []
     matched_keywords = []
 
+    # Identify matching security categories.
     for category, details in SECURITY_CATEGORIES.items():
 
         category_matches = [
@@ -274,8 +370,16 @@ def classify_security_finding(sentence: str) -> dict:
         r"\bdoes not\b",
         r"\bdo not\b",
         r"\bnever\b",
-        r"\ballows\b",
         r"\bdoesn't\b",
+        r"\bvulnerabilit(?:y|ies)\b",
+        r"\bsecurity flaws?\b",
+        r"\bsecurity weaknesses?\b",
+        r"\bexploitable\b",
+        r"\bhijacking\b",
+        r"\bfixation\b",
+        r"\btampering\b",
+        r"\bmanipulation\b",
+        r"\bfraudulent\b",
     ]
 
     is_potential_weakness = any(
@@ -283,11 +387,26 @@ def classify_security_finding(sentence: str) -> dict:
         for pattern in weakness_patterns
     )
 
-    # A normal authentication mechanism is not itself
-    # a confirmed vulnerability.
+    # --------------------------------------------------
+    # Handle normal authentication mechanisms
+    # --------------------------------------------------
+
+    # A normal authentication feature is informational.
+    # It is not automatically a confirmed vulnerability.
+
     if (
         "authentication" in matched_categories
         and not is_potential_weakness
+        and not any(
+            word in sentence_lower
+            for word in [
+                "weak password",
+                "passwords stored without encryption",
+                "passwords without encryption",
+                "plaintext password",
+                "plain text password",
+            ]
+        )
     ):
         return {
             "observation": sentence,
@@ -304,21 +423,25 @@ def classify_security_finding(sentence: str) -> dict:
             ),
             "status": "requires_review",
         }
+
     # --------------------------------------------------
     # Determine priority
     # --------------------------------------------------
+
+    priority_order = {
+        "informational": 0,
+        "low": 1,
+        "medium": 2,
+        "high": 3,
+        "critical": 4,
+    }
+
     priority = max(
         [
             SECURITY_PRIORITY.get(category, "medium")
             for category in matched_categories
         ],
-        key=lambda value: {
-            "informational": 0,
-            "low": 1,
-            "medium": 2,
-            "high": 3,
-            "critical": 4,
-        }.get(value, 0)
+        key=lambda value: priority_order.get(value, 0)
     )
 
     # Lack of login rate limiting is a potential
@@ -326,21 +449,34 @@ def classify_security_finding(sentence: str) -> dict:
 
     if (
         "rate limiting" in sentence_lower
-        and any(word in sentence_lower for word in ["no ", "without", "missing", "does not"])
+        and any(
+            word in sentence_lower
+            for word in ["no ", "without", "missing", "does not"]
+        )
     ):
         priority = "medium"
 
-    primary_category = matched_categories[0]
+    # --------------------------------------------------
+    # Generate review questions and recommendations
+    # --------------------------------------------------
 
-    primary_details = SECURITY_CATEGORIES[primary_category]
+    review_questions = [
+        SECURITY_CATEGORIES[category]["review_question"]
+        for category in matched_categories
+    ]
+
+    recommended_checks = [
+        SECURITY_CATEGORIES[category]["recommended_check"]
+        for category in matched_categories
+    ]
 
     return {
         "observation": sentence,
         "security_area": matched_categories,
         "matched_keywords": matched_keywords,
         "priority": priority,
-        "review_question": primary_details["review_question"],
-        "recommended_check": primary_details["recommended_check"],
+        "review_question": review_questions,
+        "recommended_check": recommended_checks,
         "status": "requires_review",
     }
 

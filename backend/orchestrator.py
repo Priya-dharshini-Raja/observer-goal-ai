@@ -7,6 +7,32 @@ from technical_agent import technical_analysis_agent
 from ux_agent import ux_analysis_agent
 
 
+# ==================================================
+# 1. GOAL IMPORTANCE CLASSIFICATION
+# ==================================================
+
+def classify_goal_importance(goal_weight: float) -> str:
+    """
+    Classify observer goal importance based on its normalized weight.
+    """
+
+    if goal_weight >= 0.71:
+        return "very_high"
+
+    elif goal_weight >= 0.41:
+        return "high"
+
+    elif goal_weight >= 0.21:
+        return "medium"
+
+    else:
+        return "low"
+
+
+# ==================================================
+# 2. ADAPTIVE ANALYSIS
+# ==================================================
+
 def adaptive_analysis(content: str, user_query: str) -> dict:
     """
     Detect the observer's goal and execute relevant specialized agents.
@@ -46,6 +72,7 @@ def adaptive_analysis(content: str, user_query: str) -> dict:
 
         if primary_goal == "general":
             agent_weight = 1.0 / len(selected_agents)
+
         else:
             agent_weight = None
 
@@ -86,6 +113,10 @@ def adaptive_analysis(content: str, user_query: str) -> dict:
     }
 
 
+# ==================================================
+# 3. GENERATE OBSERVER REPORT
+# ==================================================
+
 def generate_observer_report(adaptive_result: dict) -> dict:
     """
     Combine specialist findings into one observer-specific report
@@ -121,19 +152,18 @@ def generate_observer_report(adaptive_result: dict) -> dict:
             "total_findings": len(findings),
         }
 
-        if goal_weight >= 0.5:
-            goal_importance = "high"
-        elif goal_weight >= 0.3:
-            goal_importance = "medium"
-        else:
-            goal_importance = "low"
+        # Calculate importance from the observer's goal weight
+        goal_importance = classify_goal_importance(goal_weight)
 
         if goal_detection["primary_goal"] == "general":
+
             selection_reason = (
                 "Selected to provide a general overview "
                 "because no specialized goal was detected."
             )
+
         else:
+
             selection_reason = (
                 "Selected because the observer's query matched "
                 f"the {goal.replace('_', ' ')} goal."
@@ -142,16 +172,24 @@ def generate_observer_report(adaptive_result: dict) -> dict:
         for finding in findings:
 
             all_findings.append({
+
                 "goal": goal,
+
                 "goal_weight": goal_weight,
+
                 "goal_importance": goal_importance,
+
                 "agent": analysis.get("agent", "unknown"),
+
                 "selection_reason": selection_reason,
+
                 "observation": finding.get("observation", ""),
+
                 "analysis_area": (
                     finding.get(category_field, [])
                     if category_field else []
                 ),
+
                 "matched_keywords": finding.get(
                     "matched_keywords", []
                 ),
@@ -159,9 +197,11 @@ def generate_observer_report(adaptive_result: dict) -> dict:
                 "priority": finding.get("priority", "medium"),
 
                 "review_question": finding.get("review_question"),
+
                 "recommended_check": finding.get(
                     "recommended_check"
                 ),
+
                 "status": finding.get(
                     "status", "requires_review"
                 ),
@@ -202,6 +242,7 @@ def generate_observer_report(adaptive_result: dict) -> dict:
         group["perspectives"].append(finding)
 
         for keyword in finding["matched_keywords"]:
+
             if keyword not in group["matched_keywords"]:
                 group["matched_keywords"].append(keyword)
 
@@ -213,34 +254,52 @@ def generate_observer_report(adaptive_result: dict) -> dict:
     ):
 
         finding_groups.append({
+
             "group_id": index,
+
             "observation": group["observation"],
+
             "agents": group["agents"],
+
             "goals": group["goals"],
+
             "perspective_count": len(group["perspectives"]),
+
             "matched_keywords": group["matched_keywords"],
+
             "perspectives": group["perspectives"],
         })
 
     # Step 4: Return complete observer report
     return {
+
         "primary_goal": goal_detection["primary_goal"],
+
         "goal_weights": goal_detection["goal_weights"],
+
         "selected_agent_count": adaptive_result[
             "selected_agent_count"
         ],
+
         "agent_summary": agent_summary,
+
         "total_findings": len(all_findings),
+
         "total_finding_groups": len(finding_groups),
+
         "findings": all_findings,
+
         "finding_groups": finding_groups,
+
         "successful_agent_count": adaptive_result.get(
             "successful_agent_count",
             len(analysis_results)
         ),
+
         "failed_agent_count": adaptive_result.get(
             "failed_agent_count", 0
         ),
+
         "agent_errors": adaptive_result.get(
             "agent_errors", []
         ),
