@@ -263,3 +263,12 @@ Application URLs:
 - Backend: http://127.0.0.1:8000/
 - API Documentation: http://127.0.0.1:8000/docs
 
+
+## System Architecture
+
+The complete system architecture, including the hybrid goal detection workflow, multi-agent orchestration, specialized agents, and report generation, is documented here:
+
+[View System Architecture](docs/architecture.md)
+
+
+
