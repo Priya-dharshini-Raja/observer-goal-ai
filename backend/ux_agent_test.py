@@ -1,0 +1,474 @@
+
+import re
+
+
+UX_CATEGORIES = {
+    "usability": {
+        "keywords": [
+            "usability",
+            "user friendly",
+            "ease of use",
+            "user interaction",
+            "user satisfaction",
+            "user journey",
+            "user friction",
+            "difficult to use",
+            "complicated process",
+            "too many steps",
+            "task completion",
+            "user drop-offs",
+            "customer drop-offs",
+            "customer satisfaction",
+            "abandon their shopping carts",
+            "abandon shopping carts",
+            "abandoned shopping carts",
+            "shopping cart abandonment",
+            "cart abandonment",
+            "checkout abandonment",
+            "difficult checkout",
+            "complicated checkout",
+            "checkout process",
+            "registration process",
+            "complicated registration",
+            "difficulty completing",
+            "completing banking activities",
+            "banking activities",
+            "difficulty using",
+            "difficult to complete",
+            "hard to complete",
+        ],
+        "review_question": (
+            "Can users complete their tasks easily and efficiently?"
+        ),
+        "recommended_check": (
+            "Review task completion, interaction complexity, "
+            "user feedback, checkout flow, and usability testing results."
+        ),
+    },
+
+    "accessibility": {
+        "keywords": [
+            "accessibility",
+            "screen reader",
+            "keyboard navigation",
+            "alt text",
+            "color contrast",
+            "wcag",
+            "assistive technology",
+        ],
+        "review_question": (
+            "Can users with different abilities access and use the application?"
+        ),
+        "recommended_check": (
+            "Review keyboard accessibility, screen-reader compatibility, "
+            "alternative text, color contrast, and accessibility standards."
+        ),
+    },
+
+    "navigation": {
+        "keywords": [
+            "navigation",
+            "menu",
+            "navigation bar",
+            "search functionality",
+            "site structure",
+            "page hierarchy",
+        ],
+        "review_question": (
+            "Can users easily find the information they need?"
+        ),
+        "recommended_check": (
+            "Review navigation menus, page hierarchy, search functionality, "
+            "and movement between pages."
+        ),
+    },
+
+    "interface_design": {
+        "keywords": [
+            "interface design",
+            "user interface",
+            "visual design",
+            "interface",
+            "design consistency",
+            "ui design",
+            "visual elements",
+        ],
+        "review_question": (
+            "Is the interface visually consistent and easy to understand?"
+        ),
+        "recommended_check": (
+            "Review visual hierarchy, typography, colors, component consistency, "
+            "and interface organization."
+        ),
+    },
+
+    "responsiveness": {
+        "keywords": [
+            "responsive",
+            "responsive design",
+            "mobile friendly",
+            "mobile responsiveness",
+            "screen size",
+            "mobile layout",
+            "cross-device",
+        ],
+        "review_question": (
+            "Does the application work effectively across different devices "
+            "and screen sizes?"
+        ),
+        "recommended_check": (
+            "Review mobile, tablet, and desktop layouts, "
+            "screen adaptation, and cross-device behavior."
+        ),
+    },
+
+    "readability": {
+        "keywords": [
+            "readability",
+            "font size",
+            "typography",
+            "text clarity",
+            "content clarity",
+            "line spacing",
+            "content structure",
+        ],
+        "review_question": (
+            "Can users read and understand the presented information easily?"
+        ),
+        "recommended_check": (
+            "Review font sizes, text contrast, line spacing, "
+            "content organization, and information clarity."
+        ),
+    },
+
+    "feedback_and_loading": {
+        "keywords": [
+            "loading time",
+            "loading experience",
+            "loading indicator",
+            "loading progress",
+            "progress indicator",
+            "error message",
+            "error messages",
+            "unclear error messages",
+            "system feedback",
+            "response feedback",
+            "waiting time",
+            "long loading times",
+            "slow loading",
+        ],
+        "review_question": (
+            "Does the application provide clear feedback and loading information?"
+        ),
+        "recommended_check": (
+            "Review loading indicators, error messages, response feedback, "
+            "and user communication during processing."
+        ),
+    },
+
+    "transaction_experience": {
+        "keywords": [
+            "transaction delay",
+            "transaction delays",
+            "delayed transaction",
+            "delayed transactions",
+            "transfer delay",
+            "transfer delays",
+            "delayed transfer",
+            "delayed transfers",
+            "pending transaction",
+            "pending transactions",
+            "confusing transaction history",
+            "transaction history",
+            "incorrect transaction history",
+            "missing transaction",
+            "missing transactions",
+            "failed transaction",
+            "failed transactions",
+            "payment failure",
+            "payment failures",
+            "transaction status",
+            "unclear transaction status",
+            "fund transfer",
+            "fund transfers",
+            "transaction details",
+            "transaction",
+            "transactions",
+            "payment",
+            "payments",
+        ],
+        "review_question": (
+            "Can customers complete transactions and understand "
+            "their transaction status and history easily?"
+        ),
+        "recommended_check": (
+            "Review transaction completion time, transfer status, "
+            "transaction history accuracy, payment failures, "
+            "and clarity of transaction information."
+        ),
+    },
+
+    "account_access_experience": {
+        "keywords": [
+            "unexpected logout",
+            "unexpected logouts",
+            "unexpectedly logged out",
+            "frequent logout",
+            "frequent logouts",
+            "session expired unexpectedly",
+            "session expires unexpectedly",
+            "login difficulties",
+            "difficulty logging in",
+            "repeated login",
+            "repeated logins",
+            "app logout",
+            "app logouts",
+            "application logout",
+            "application logouts",
+            "logged out",
+            "logout",
+            "logouts",
+            "account access",
+            "account login",
+        ],
+        "review_question": (
+            "Can customers access and use their accounts without "
+            "unexpected interruptions?"
+        ),
+        "recommended_check": (
+            "Review login experience, unexpected session termination, "
+            "session timeout behavior, and account access continuity."
+        ),
+    },
+
+    "notification_experience": {
+        "keywords": [
+            "delayed notification",
+            "delayed notifications",
+            "notification delay",
+            "notification delays",
+            "missing notification",
+            "missing notifications",
+            "notification not received",
+            "notifications not received",
+            "late notification",
+            "late notifications",
+            "unclear notifications",
+            "confusing notifications",
+            "notification reliability",
+            "notification",
+            "notifications",
+            "alerts",
+            "alert delivery",
+        ],
+        "review_question": (
+            "Do customers receive timely and understandable notifications "
+            "about important account activities?"
+        ),
+        "recommended_check": (
+            "Review notification delivery time, notification accuracy, "
+            "message clarity, and reliability of customer alerts."
+        ),
+    },
+}
+
+
+# Preliminary UX priority levels.
+# These are category-based defaults, not verified severity measurements.
+
+UX_PRIORITY = {
+    "usability": "high",
+    "accessibility": "high",
+    "navigation": "medium",
+    "interface_design": "low",
+    "responsiveness": "medium",
+    "readability": "medium",
+    "feedback_and_loading": "high",
+    "transaction_experience": "high",
+    "account_access_experience": "high",
+    "notification_experience": "medium",
+}
+
+
+# Words and phrases that indicate a potential UX issue.
+
+UX_ISSUE_INDICATORS = [
+    "experience",
+    "experiences",
+    "problem",
+    "problems",
+    "issue",
+    "issues",
+    "difficulty",
+    "difficulties",
+    "difficult",
+    "confusing",
+    "confusingly",
+    "delayed",
+    "delay",
+    "delays",
+    "failed",
+    "failure",
+    "failures",
+    "missing",
+    "unexpected",
+    "unresponsive",
+    "slow",
+    "poor",
+    "frustrated",
+    "frustrating",
+    "frustration",
+    "dissatisfied",
+    "inconvenient",
+    "unclear",
+    "inaccurate",
+    "incorrect",
+    "frequent",
+    "unreliable",
+    "not received",
+    "not working",
+    "not functioning",
+    "unable to",
+    "cannot",
+    "could not",
+    "fails",
+    "failure to",
+]
+
+
+def split_sentences(content: str) -> list:
+    """Split content into individual sentences."""
+
+    return [
+        sentence.strip()
+        for sentence in re.split(r"(?<=[.!?])\s+", content)
+        if sentence.strip()
+    ]
+
+
+def split_issue_clauses(sentence: str) -> list:
+    """Separate multiple issues mentioned in one sentence."""
+
+    clauses = re.split(
+        r"\s*[,;]\s*",
+        sentence
+    )
+
+    return [
+        clause.strip()
+        for clause in clauses
+        if clause.strip()
+    ]
+
+
+def find_categories(text: str) -> dict:
+    """Find UX categories and their matching keywords."""
+
+    text_lower = text.lower()
+
+    matched = {}
+
+    for category, details in UX_CATEGORIES.items():
+
+        matches = [
+            keyword
+            for keyword in details["keywords"]
+            if re.search(
+                r"(?<!\w)" + re.escape(keyword) + r"(?!\w)",
+                text_lower
+            )
+        ]
+
+        if matches:
+            matched[category] = list(dict.fromkeys(matches))
+
+    return matched
+
+
+def has_issue_indicator(text: str) -> bool:
+    """Check whether a clause indicates a potential UX issue."""
+
+    text_lower = text.lower()
+
+    return any(
+        re.search(
+            r"(?<!\w)" + re.escape(indicator) + r"(?!\w)",
+            text_lower
+        )
+        for indicator in UX_ISSUE_INDICATORS
+    )
+
+
+def create_finding(
+    clause: str,
+    category: str,
+    keywords: list
+) -> dict:
+    """Create a preliminary UX finding for one category."""
+
+    details = UX_CATEGORIES[category]
+
+    return {
+        "observation": clause,
+        "ux_area": [category],
+        "matched_keywords": keywords,
+        "priority": UX_PRIORITY.get(category, "medium"),
+        "review_question": details["review_question"],
+        "recommended_check": details["recommended_check"],
+        "status": "requires_review",
+    }
+
+
+def ux_analysis_agent(content: str) -> dict:
+    """Identify separate UX issues and generate review suggestions."""
+
+    findings = []
+    seen_findings = set()
+
+    for sentence in split_sentences(content):
+
+        clauses = split_issue_clauses(sentence)
+
+        for clause in clauses:
+
+            matched_categories = find_categories(clause)
+
+            if not matched_categories:
+                continue
+
+            if not has_issue_indicator(clause):
+                continue
+
+            for category, keywords in matched_categories.items():
+
+                observation = clause.strip()
+
+                unique_key = (
+                    observation.lower(),
+                    category
+                )
+
+                if unique_key in seen_findings:
+                    continue
+
+                seen_findings.add(unique_key)
+
+                finding = create_finding(
+                    observation,
+                    category,
+                    keywords
+                )
+
+                findings.append(finding)
+
+    return {
+        "agent": "ux_analysis",
+        "total_findings": len(findings),
+        "findings": findings,
+        "note": (
+            "The agent identifies user-experience-related information and "
+            "generates preliminary review suggestions. These findings "
+            "are not verified UX problems or usability test results. "
+            "Priority levels are preliminary category-based review defaults."
+        ),
+    }

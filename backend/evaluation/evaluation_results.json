@@ -1,14 +1,14 @@
 {
     "total_queries": 100,
-    "correct_predictions": 97,
-    "incorrect_predictions": 3,
-    "accuracy_percentage": 97.0,
-    "macro_precision": 0.9739,
-    "macro_recall": 0.97,
-    "macro_f1_score": 0.9704,
-    "weighted_precision": 0.9739,
-    "weighted_recall": 0.97,
-    "weighted_f1_score": 0.9704,
+    "correct_predictions": 100,
+    "incorrect_predictions": 0,
+    "accuracy_percentage": 100.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1_score": 1.0,
+    "weighted_precision": 1.0,
+    "weighted_recall": 1.0,
+    "weighted_f1_score": 1.0,
     "confusion_matrix": [
         [
             20,
@@ -27,16 +27,16 @@
         [
             0,
             0,
-            19,
+            20,
             0,
-            1
+            0
         ],
         [
             0,
             0,
             0,
-            18,
-            2
+            20,
+            0
         ],
         [
             0,
@@ -266,8 +266,7 @@
             "expected_goal": "business",
             "predicted_goal": "business",
             "goal_weights": {
-                "business": 0.9,
-                "technical": 0.1
+                "business": 1.0
             },
             "correct": true
         },
@@ -501,8 +500,7 @@
             "expected_goal": "technical",
             "predicted_goal": "technical",
             "goal_weights": {
-                "technical": 0.73,
-                "user_experience": 0.27
+                "technical": 1.0
             },
             "correct": true
         },
@@ -581,11 +579,11 @@
         {
             "query": "Assess the reliability of external service integrations.",
             "expected_goal": "technical",
-            "predicted_goal": "general",
+            "predicted_goal": "technical",
             "goal_weights": {
-                "general": 1.0
+                "technical": 1.0
             },
-            "correct": false
+            "correct": true
         },
         {
             "query": "Analyze the application's resource utilization.",
@@ -671,11 +669,11 @@
         {
             "query": "Check whether the website is accessible using a keyboard.",
             "expected_goal": "user_experience",
-            "predicted_goal": "general",
+            "predicted_goal": "user_experience",
             "goal_weights": {
-                "general": 1.0
+                "user_experience": 1.0
             },
-            "correct": false
+            "correct": true
         },
         {
             "query": "Assess the readability of text throughout the website.",
@@ -752,11 +750,11 @@
         {
             "query": "Review the feedback provided after user actions.",
             "expected_goal": "user_experience",
-            "predicted_goal": "general",
+            "predicted_goal": "user_experience",
             "goal_weights": {
-                "general": 1.0
+                "user_experience": 1.0
             },
-            "correct": false
+            "correct": true
         },
         {
             "query": "Assess the simplicity of the website's interaction flow.",

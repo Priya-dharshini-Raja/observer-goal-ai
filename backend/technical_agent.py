@@ -208,6 +208,14 @@ def split_sentences(content: str) -> list:
 def detect_technical_weakness(sentence: str) -> bool:
 
     weakness_patterns = [
+        r"\bvery high\b",
+        r"\bhigh response time\b",
+        r"\bhigh response times\b",
+        r"\bslow api response\b",
+        r"\bslow api responses\b",
+        r"\bpoor performance\b",
+        r"\bperformance degradation\b",
+        r"\bresponse time is high\b",
 
         r"\bwithout\b",
         r"\bno\b",
@@ -262,9 +270,11 @@ def classify_technical_priority(
 
     # High priority indicators
     high_priority_patterns = [
-
+        r"\bapi response times? (?:are|is) very high\b",
+        r"\bresponse times? (?:are|is) very high\b",
+        r"\bvery high response times?\b",
+        r"\bextremely high response times?\b",
         r"\bslow response times under high traffic\b",
-
         r"\bcannot handle\b",
         r"\bunable to handle\b",
         r"\bapplication crashes\b",

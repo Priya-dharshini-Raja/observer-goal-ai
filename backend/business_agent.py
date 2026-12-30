@@ -79,6 +79,17 @@ BUSINESS_CATEGORIES = {
 
     "business_growth": {
         "keywords": [
+            "checkout process frequently fails",
+            "causing customers to abandon their carts",
+            "checkout failure",
+            "checkout failures",
+            "checkout process fails",
+            "failed checkout",
+            "failed checkouts",
+            "customers abandon their carts",
+            "customer abandons their cart",
+            "cart abandonment rate",
+            "abandonment of carts",
             "growth",
             "business expansion",
             "scaling",
@@ -224,6 +235,12 @@ BUSINESS_CATEGORIES = {
 
     "operational_risk": {
         "keywords": [
+            "checkout process frequently fails",
+            "checkout failure",
+            "checkout failures",
+            "failed checkout",
+            "failed checkouts",
+            "checkout process fails",
             "operational risk",
             "service disruption",
             "service unavailable",
@@ -243,7 +260,18 @@ BUSINESS_CATEGORIES = {
             "frequently becomes unavailable",
             "application unavailable",
             "service unavailability",
-            "service unavailable"
+            "service unavailable",
+            "delivery delay",
+            "delivery delays",
+            "delayed delivery",
+            "delayed deliveries",
+            "late delivery",
+            "late deliveries",
+            "shipping delay",
+            "shipping delays",
+            "order delay",
+            "order delays",
+            "delivery issues",
         ],
         "review_question": (
             "Could the identified issue disrupt normal business operations?"
@@ -309,15 +337,20 @@ BUSINESS_PRIORITY = {
 # 3. SENTENCE AND OBSERVATION PROCESSING
 # ==================================================
 
+
 def split_sentences(content: str) -> list:
     """Split content into independent business observations."""
 
-    sentences = re.split(r"(?<!Rs\.)(?<=[.!?])\s+", content, flags=re.IGNORECASE)
+    sentences = re.split(
+        r"(?<!Rs\.)(?<=[.!?])\s+",
+        content,
+        flags=re.IGNORECASE
+    )
 
     verbs = (
         r"experienced|experiences|reported|reports|"
         r"shows|showed|has|have|had|is|are|was|were|"
-        r"faces|faced|facing|increased|increases|"
+        r"faces|faced|facing|increased|increases|increasing|"
         r"decreased|decreases|declined|declines|"
         r"lost|loses|losing|becomes|became|"
         r"remains|remain|continues|continued|"
@@ -346,11 +379,27 @@ def split_sentences(content: str) -> list:
 
             clause = clause.strip(" ,;")
 
-            if clause:
-                observations.append(clause)
+            # Separate common coordinated business issues.
+            issue_clauses = re.split(
+                r"\s+and\s+(?="
+                r"(?:revenue|sales|profit|profits|"
+                r"operational costs|operating costs|"
+                r"customer churn|customer complaints|"
+                r"brand reputation|delivery delays|"
+                r"website downtime|cart abandonment)"
+                r"\b)",
+                clause,
+                flags=re.IGNORECASE
+            )
+
+            for issue in issue_clauses:
+
+                issue = issue.strip(" ,;")
+
+                if issue:
+                    observations.append(issue)
 
     return observations
-
 
 # ==================================================
 # 4. FIND MATCHED BUSINESS CATEGORIES

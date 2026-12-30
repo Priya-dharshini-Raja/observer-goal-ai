@@ -1,0 +1,163 @@
+
+[
+  {
+    "query": "Users find the registration process difficult to complete.",
+    "expected_categories": ["usability"]
+  },
+  {
+    "query": "Customers abandon their shopping carts because checkout requires too many steps.",
+    "expected_categories": ["usability"]
+  },
+  {
+    "query": "The application is user friendly and easy to use.",
+    "expected_categories": []
+  },
+  {
+    "query": "Users cannot complete important tasks without assistance.",
+    "expected_categories": ["usability"]
+  },
+  {
+    "query": "The website does not support screen readers.",
+    "expected_categories": ["accessibility"]
+  },
+  {
+    "query": "The application has poor keyboard accessibility.",
+    "expected_categories": ["accessibility"]
+  },
+  {
+    "query": "The website supports assistive technology and provides proper alt text.",
+    "expected_categories": []
+  },
+  {
+    "query": "Important buttons are inaccessible to keyboard users.",
+    "expected_categories": ["accessibility"]
+  },
+  {
+    "query": "The website has confusing navigation menus.",
+    "expected_categories": ["navigation"]
+  },
+  {
+    "query": "Users have difficulty finding information because of poor page hierarchy.",
+    "expected_categories": ["navigation"]
+  },
+  {
+    "query": "The website provides clear navigation and an organized menu.",
+    "expected_categories": []
+  },
+  {
+    "query": "Visitors cannot find important pages because navigation is confusing.",
+    "expected_categories": ["navigation"]
+  },
+  {
+    "query": "The website has inconsistent visual design.",
+    "expected_categories": ["interface_design"]
+  },
+  {
+    "query": "The user interface contains poorly organized visual elements.",
+    "expected_categories": ["interface_design"]
+  },
+  {
+    "query": "The interface design is visually consistent.",
+    "expected_categories": []
+  },
+  {
+    "query": "The website has poor visual hierarchy and confusing interface elements.",
+    "expected_categories": ["interface_design"]
+  },
+  {
+    "query": "The website does not fit mobile screens.",
+    "expected_categories": ["responsiveness"]
+  },
+  {
+    "query": "The application does not adapt to mobile devices.",
+    "expected_categories": ["responsiveness"]
+  },
+  {
+    "query": "The website is responsive and mobile friendly.",
+    "expected_categories": []
+  },
+  {
+    "query": "The website has poor mobile responsiveness.",
+    "expected_categories": ["responsiveness"]
+  },
+  {
+    "query": "The website displays unreadable text.",
+    "expected_categories": ["readability"]
+  },
+  {
+    "query": "The font size is too small for users to read comfortably.",
+    "expected_categories": ["readability"]
+  },
+  {
+    "query": "The website provides readable text and clear content.",
+    "expected_categories": []
+  },
+  {
+    "query": "Users experience poor text readability because of unclear typography.",
+    "expected_categories": ["readability"]
+  },
+  {
+    "query": "The application does not display loading indicators during processing.",
+    "expected_categories": ["feedback_and_loading"]
+  },
+  {
+    "query": "Users receive unclear error messages after failed actions.",
+    "expected_categories": ["feedback_and_loading"]
+  },
+  {
+    "query": "The application provides clear loading indicators and helpful error messages.",
+    "expected_categories": []
+  },
+  {
+    "query": "Users experience long loading times and slow loading feedback.",
+    "expected_categories": ["feedback_and_loading"]
+  },
+  {
+    "query": "Customers experience delayed transactions and unclear transaction status.",
+    "expected_categories": ["transaction_experience"]
+  },
+  {
+    "query": "The application displays incorrect transaction history.",
+    "expected_categories": ["transaction_experience"]
+  },
+  {
+    "query": "Customers can view accurate transaction details and completed payments.",
+    "expected_categories": []
+  },
+  {
+    "query": "Users experience failed payments and missing transaction records.",
+    "expected_categories": ["transaction_experience"]
+  },
+  {
+    "query": "Customers are unexpectedly logged out of their accounts.",
+    "expected_categories": ["account_access_experience"]
+  },
+  {
+    "query": "Users experience frequent login difficulties.",
+    "expected_categories": ["account_access_experience"]
+  },
+  {
+    "query": "Customers can access their accounts without interruptions.",
+    "expected_categories": []
+  },
+  {
+    "query": "The application frequently terminates user sessions unexpectedly.",
+    "expected_categories": ["account_access_experience"]
+  },
+  {
+    "query": "Customers experience delayed notifications about account activities.",
+    "expected_categories": ["notification_experience"]
+  },
+  {
+    "query": "Users do not receive important notifications.",
+    "expected_categories": ["notification_experience"]
+  },
+  {
+    "query": "The application delivers accurate and timely notifications.",
+    "expected_categories": []
+  },
+  {
+    "query": "Customers receive confusing notifications and unreliable alerts.",
+    "expected_categories": ["notification_experience"]
+  }
+]

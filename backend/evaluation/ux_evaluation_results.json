@@ -1,0 +1,638 @@
+{
+    "evaluation_type": "UX Agent Multi-label Classification",
+    "total_queries": 40,
+    "exact_matches": 40,
+    "exact_match_accuracy": 1.0,
+    "label_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1_score": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1_score": 1.0,
+    "category_metrics": {
+        "usability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "TP": 3,
+            "FP": 0,
+            "FN": 0,
+            "TN": 37,
+            "support": 3
+        },
+        "accessibility": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "TP": 3,
+            "FP": 0,
+            "FN": 0,
+            "TN": 37,
+            "support": 3
+        },
+        "navigation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "TP": 3,
+            "FP": 0,
+            "FN": 0,
+            "TN": 37,
+            "support": 3
+        },
+        "interface_design": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "TP": 3,
+            "FP": 0,
+            "FN": 0,
+            "TN": 37,
+            "support": 3
+        },
+        "responsiveness": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "TP": 3,
+            "FP": 0,
+            "FN": 0,
+            "TN": 37,
+            "support": 3
+        },
+        "readability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "TP": 3,
+            "FP": 0,
+            "FN": 0,
+            "TN": 37,
+            "support": 3
+        },
+        "feedback_and_loading": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "TP": 3,
+            "FP": 0,
+            "FN": 0,
+            "TN": 37,
+            "support": 3
+        },
+        "transaction_experience": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "TP": 3,
+            "FP": 0,
+            "FN": 0,
+            "TN": 37,
+            "support": 3
+        },
+        "account_access_experience": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "TP": 3,
+            "FP": 0,
+            "FN": 0,
+            "TN": 37,
+            "support": 3
+        },
+        "notification_experience": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "TP": 3,
+            "FP": 0,
+            "FN": 0,
+            "TN": 37,
+            "support": 3
+        }
+    },
+    "incorrect_predictions": [],
+    "all_results": [
+        {
+            "test_case": 1,
+            "query": "Users find the registration process difficult to complete.",
+            "expected_categories": [
+                "usability"
+            ],
+            "predicted_categories": [
+                "usability"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 2,
+            "query": "Customers abandon their shopping carts because checkout requires too many steps.",
+            "expected_categories": [
+                "usability"
+            ],
+            "predicted_categories": [
+                "usability"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 3,
+            "query": "The application is user friendly and easy to use.",
+            "expected_categories": [],
+            "predicted_categories": [],
+            "correct": true,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 4,
+            "query": "Users cannot complete important tasks without assistance.",
+            "expected_categories": [
+                "usability"
+            ],
+            "predicted_categories": [
+                "usability"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 5,
+            "query": "The website does not support screen readers.",
+            "expected_categories": [
+                "accessibility"
+            ],
+            "predicted_categories": [
+                "accessibility"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 6,
+            "query": "The application has poor keyboard accessibility.",
+            "expected_categories": [
+                "accessibility"
+            ],
+            "predicted_categories": [
+                "accessibility"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 7,
+            "query": "The website supports assistive technology and provides proper alt text.",
+            "expected_categories": [],
+            "predicted_categories": [],
+            "correct": true,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 8,
+            "query": "Important buttons are inaccessible to keyboard users.",
+            "expected_categories": [
+                "accessibility"
+            ],
+            "predicted_categories": [
+                "accessibility"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 9,
+            "query": "The website has confusing navigation menus.",
+            "expected_categories": [
+                "navigation"
+            ],
+            "predicted_categories": [
+                "navigation"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 10,
+            "query": "Users have difficulty finding information because of poor page hierarchy.",
+            "expected_categories": [
+                "navigation"
+            ],
+            "predicted_categories": [
+                "navigation"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 11,
+            "query": "The website provides clear navigation and an organized menu.",
+            "expected_categories": [],
+            "predicted_categories": [],
+            "correct": true,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 12,
+            "query": "Visitors cannot find important pages because navigation is confusing.",
+            "expected_categories": [
+                "navigation"
+            ],
+            "predicted_categories": [
+                "navigation"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 13,
+            "query": "The website has inconsistent visual design.",
+            "expected_categories": [
+                "interface_design"
+            ],
+            "predicted_categories": [
+                "interface_design"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 14,
+            "query": "The user interface contains poorly organized visual elements.",
+            "expected_categories": [
+                "interface_design"
+            ],
+            "predicted_categories": [
+                "interface_design"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 15,
+            "query": "The interface design is visually consistent.",
+            "expected_categories": [],
+            "predicted_categories": [],
+            "correct": true,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 16,
+            "query": "The website has poor visual hierarchy and confusing interface elements.",
+            "expected_categories": [
+                "interface_design"
+            ],
+            "predicted_categories": [
+                "interface_design"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 17,
+            "query": "The website does not fit mobile screens.",
+            "expected_categories": [
+                "responsiveness"
+            ],
+            "predicted_categories": [
+                "responsiveness"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 18,
+            "query": "The application does not adapt to mobile devices.",
+            "expected_categories": [
+                "responsiveness"
+            ],
+            "predicted_categories": [
+                "responsiveness"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 19,
+            "query": "The website is responsive and mobile friendly.",
+            "expected_categories": [],
+            "predicted_categories": [],
+            "correct": true,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 20,
+            "query": "The website has poor mobile responsiveness.",
+            "expected_categories": [
+                "responsiveness"
+            ],
+            "predicted_categories": [
+                "responsiveness"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 21,
+            "query": "The website displays unreadable text.",
+            "expected_categories": [
+                "readability"
+            ],
+            "predicted_categories": [
+                "readability"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 22,
+            "query": "The font size is too small for users to read comfortably.",
+            "expected_categories": [
+                "readability"
+            ],
+            "predicted_categories": [
+                "readability"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 23,
+            "query": "The website provides readable text and clear content.",
+            "expected_categories": [],
+            "predicted_categories": [],
+            "correct": true,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 24,
+            "query": "Users experience poor text readability because of unclear typography.",
+            "expected_categories": [
+                "readability"
+            ],
+            "predicted_categories": [
+                "readability"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 25,
+            "query": "The application does not display loading indicators during processing.",
+            "expected_categories": [
+                "feedback_and_loading"
+            ],
+            "predicted_categories": [
+                "feedback_and_loading"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 26,
+            "query": "Users receive unclear error messages after failed actions.",
+            "expected_categories": [
+                "feedback_and_loading"
+            ],
+            "predicted_categories": [
+                "feedback_and_loading"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 27,
+            "query": "The application provides clear loading indicators and helpful error messages.",
+            "expected_categories": [],
+            "predicted_categories": [],
+            "correct": true,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 28,
+            "query": "Users experience long loading times and slow loading feedback.",
+            "expected_categories": [
+                "feedback_and_loading"
+            ],
+            "predicted_categories": [
+                "feedback_and_loading"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 29,
+            "query": "Customers experience delayed transactions and unclear transaction status.",
+            "expected_categories": [
+                "transaction_experience"
+            ],
+            "predicted_categories": [
+                "transaction_experience"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 30,
+            "query": "The application displays incorrect transaction history.",
+            "expected_categories": [
+                "transaction_experience"
+            ],
+            "predicted_categories": [
+                "transaction_experience"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 31,
+            "query": "Customers can view accurate transaction details and completed payments.",
+            "expected_categories": [],
+            "predicted_categories": [],
+            "correct": true,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 32,
+            "query": "Users experience failed payments and missing transaction records.",
+            "expected_categories": [
+                "transaction_experience"
+            ],
+            "predicted_categories": [
+                "transaction_experience"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 33,
+            "query": "Customers are unexpectedly logged out of their accounts.",
+            "expected_categories": [
+                "account_access_experience"
+            ],
+            "predicted_categories": [
+                "account_access_experience"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 34,
+            "query": "Users experience frequent login difficulties.",
+            "expected_categories": [
+                "account_access_experience"
+            ],
+            "predicted_categories": [
+                "account_access_experience"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 35,
+            "query": "Customers can access their accounts without interruptions.",
+            "expected_categories": [],
+            "predicted_categories": [],
+            "correct": true,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 36,
+            "query": "The application frequently terminates user sessions unexpectedly.",
+            "expected_categories": [
+                "account_access_experience"
+            ],
+            "predicted_categories": [
+                "account_access_experience"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 37,
+            "query": "Customers experience delayed notifications about account activities.",
+            "expected_categories": [
+                "notification_experience"
+            ],
+            "predicted_categories": [
+                "notification_experience"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 38,
+            "query": "Users do not receive important notifications.",
+            "expected_categories": [
+                "notification_experience"
+            ],
+            "predicted_categories": [
+                "notification_experience"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 39,
+            "query": "The application delivers accurate and timely notifications.",
+            "expected_categories": [],
+            "predicted_categories": [],
+            "correct": true,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0
+        },
+        {
+            "test_case": 40,
+            "query": "Customers receive confusing notifications and unreliable alerts.",
+            "expected_categories": [
+                "notification_experience"
+            ],
+            "predicted_categories": [
+                "notification_experience"
+            ],
+            "correct": true,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0
+        }
+    ]
+}

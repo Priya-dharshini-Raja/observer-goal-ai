@@ -41,20 +41,24 @@ SECURITY_CATEGORIES = {
 
     "authorization": {
         "keywords": [
-            "authorization",
-            "permission",
-            "permissions",
-            "role-based access",
-            "privilege",
-            "privilege escalation",
-            "access control",
-            "unauthorized access",
-            "unauthorized account access",
-            "unauthorized account usage",
-            "broken access control",
-            "access control weakness",
-            "access control vulnerability",
-        ],
+                "authorization",
+                "permission",
+                "permissions",
+                "role-based access",
+                "privilege",
+                "privilege escalation",
+                "access control",
+                "unauthorized access",
+                "unauthorized account access",
+                "unauthorized account usage",
+                "broken access control",
+                "access control weakness",
+                "access control vulnerability",
+                "unauthorized users can access",
+                "unauthorized user access",
+                "unauthorized users",
+                "confidential account data",
+            ],
         "review_question": (
             "Are users restricted to the resources they are allowed to access?"
         ),
@@ -112,6 +116,11 @@ SECURITY_CATEGORIES = {
             "passwords stored in plaintext",
             "password vulnerability",
             "password vulnerabilities",
+            "passwords without proper hashing",
+            "passwords stored without proper hashing",
+            "passwords are not hashed",
+            "passwords not hashed",
+            "proper hashing",
         ],
         "review_question": (
             "Are passwords stored and managed securely?"
@@ -207,6 +216,11 @@ SECURITY_CATEGORIES = {
             "session vulnerabilities",
             "insecure session",
             "session handling",
+            "logout",
+            "log out",
+            "sessions remain active after logout",
+            "session remains active after logout",
+            "active after logout",
         ],
         "review_question": (
             "Are user sessions created, maintained, and terminated securely?"
@@ -272,18 +286,19 @@ SECURITY_PRIORITY = {
 # ==================================================
 
 def split_sentences(content: str) -> list:
-    """Split content into independent security observations."""
+    """Split content into independent observations."""
 
     sentences = re.split(r"(?<=[.!?])\s+", content)
 
-    # Common verbs that indicate a new observation or action.
+    # Common verbs indicating a new observation or action.
     verbs = (
         r"uses?|stores?|has|have|lacks?|does|do|"
         r"is|are|was|were|allows?|exposes?|transmits?|"
         r"sends?|collects?|shares?|protects?|encrypts?|"
         r"hashes?|implements?|supports?|requires?|"
         r"provides?|disables?|enables?|fails?|"
-        r"cannot|can't|doesn't|don't"
+        r"can|cannot|could|will|would|should|must|"
+        r"may|might|can't|doesn't|don't"
     )
 
     observations = []
@@ -295,8 +310,13 @@ def split_sentences(content: str) -> list:
         if not sentence:
             continue
 
-        # Split coordinated actions while preserving their order.
+        # First separate coordinated actions.
         clauses = re.split(
+            rf",\s+and\s+(?="
+            rf"(?:unauthorized users|users|customers|"
+            rf"the system|the application|the website)"
+            rf"\s+(?:can|could|will|would|should|must|"
+            rf"may|might|have|has|do|does)\b)|"
             rf",\s*(?:and\s+)?(?={verbs}\b)|"
             rf"\s+and\s+(?={verbs}\b)",
             sentence,
@@ -307,8 +327,39 @@ def split_sentences(content: str) -> list:
 
             clause = clause.strip(" ,;")
 
-            if clause:
-                observations.append(clause)
+            if not clause:
+                continue
+
+            # Separate comma-separated issue descriptions.
+            # Example:
+            # weak password validation,
+            # slow page loading,
+            # confusing navigation.
+            #
+            # Preserve the initial subject where possible.
+
+            issue_pattern = (
+                r"(?i)"
+                r",\s*(?:and\s+)?"
+                r"(?=(?:(?:a|an|the)\s+)?(?:"
+                r"weak|poor|slow|confusing|"
+                r"complicated|insecure|missing|"
+                r"broken|incorrect|failed|"
+                r"unavailable|insufficient|"
+                r"improper|inadequate|"
+                r"frequent|delayed|"
+                r"unclear|complex"
+                r")\b)"
+            )
+
+            parts = re.split(issue_pattern, clause)
+
+            for part in parts:
+
+                part = part.strip(" ,;")
+
+                if part:
+                    observations.append(part)
 
     return observations
 
@@ -386,6 +437,45 @@ def classify_security_finding(sentence: str) -> dict:
         re.search(pattern, sentence_lower)
         for pattern in weakness_patterns
     )
+        # --------------------------------------------------
+    # Identify correctly implemented security controls
+    # --------------------------------------------------
+
+    positive_security_patterns = [
+        r"\bsecure password hashing\b",
+        r"\bpasswords? (?:are )?securely hashed\b",
+        r"\bautomatically terminates? sessions? after logout\b",
+        r"\bterminates? sessions? after logout\b",
+        r"\bprotected using encryption\b",
+        r"\bsecured using encryption\b",
+        r"\binformation is encrypted\b",
+        r"\bdata is encrypted\b",
+    ]
+
+    is_positive_security_control = any(
+        re.search(pattern, sentence_lower)
+        for pattern in positive_security_patterns
+    )
+
+    if is_positive_security_control and not is_potential_weakness:
+
+        review_questions = [
+            SECURITY_CATEGORIES[category]["review_question"]
+            for category in matched_categories
+        ]
+
+        return {
+            "observation": sentence,
+            "security_area": matched_categories,
+            "matched_keywords": matched_keywords,
+            "priority": "informational",
+            "review_question": review_questions,
+            "recommended_check": (
+                "Verify that the security control is correctly "
+                "implemented, configured, and maintained."
+            ),
+            "status": "requires_review",
+        }
 
     # --------------------------------------------------
     # Handle normal authentication mechanisms

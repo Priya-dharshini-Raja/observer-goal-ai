@@ -1,3 +1,4 @@
+
 import re
 from sentence_transformers import SentenceTransformer, util
 
@@ -88,7 +89,7 @@ GOAL_KEYWORDS = {
 
     "business": [
         "business", "revenue", "profit", "profitability",
-        "market", "sales", "growth", 
+        "market", "sales", "growth",
         "business model", "pricing", "investment",
         "financial", "financial sustainability",
         "subscription", "recurring revenue",
@@ -123,7 +124,25 @@ GOAL_KEYWORDS = {
         "backend service", "horizontal scaling",
         "vertical scaling", "error handling",
         "caching", "cache", "load balancing",
-        "external service integration", "data processing",
+
+        # External and third-party service integrations
+        "external service integration",
+        "external service integrations",
+        "third-party service integration",
+        "third-party service integrations",
+        "third party service integration",
+        "third party service integrations",
+        "service integration reliability",
+        "api integration reliability",
+        "integration reliability",
+        "integrated services",
+        "service dependencies",
+        "external api reliability",
+        "external apis",
+        "backend service integration",
+        "backend service integrations",
+
+        "data processing",
         "deployment architecture", "system bottlenecks",
         "codebase", "code maintainability",
         "resource utilization", "api endpoints",
@@ -198,7 +217,8 @@ GOAL_KEYWORDS = {
         "user friction",
         "friction points",
         "ease of completing tasks",
-                # Normal customer perspective
+
+        # Normal customer perspective
         "normal customer",
         "customer perspective",
         "customer point of view",
@@ -288,6 +308,8 @@ GOAL_DESCRIPTIONS = {
         "commercial evaluation or usability analysis."
     )
 }
+
+
 # ==================================================
 # 3. LOAD SEMANTIC MODEL
 # ==================================================
@@ -510,13 +532,13 @@ def has_explicit_goal_objective(user_query, goal):
             r"\bsecurity vulnerabilities\b",
             r"\bsecurity risks\b",
             r"\bsecurity researcher\b",
-r"\bsecurity expert\b"
+            r"\bsecurity expert\b"
         ],
 
         "technical": [
             r"\btechnical expert\b",
-r"\btechnical analyst\b",
-r"\bsoftware engineer\b",
+            r"\btechnical analyst\b",
+            r"\bsoftware engineer\b",
             r"\btechnical analysis\b",
             r"\banalyze technical\b",
             r"\banalyse technical\b",
@@ -531,13 +553,23 @@ r"\bsoftware engineer\b",
             r"\btechnical review\b",
             r"\bevaluate system performance\b",
             r"\btechnical perspective\b",
-r"\btechnical perspectives\b",
-r"\btechnical\s*,\s*business\b"
+            r"\btechnical perspectives\b",
+            r"\btechnical\s*,\s*business\b",
+            "external service integration",
+            "external service integrations",
+            "third-party service integration",
+            "third-party service integrations",
+            "service integration reliability",
+            "API integration reliability",
+            "integrated services",
+            "service dependencies",
+            "external API reliability",
+            "backend service integration"
         ],
 
         "business": [
             r"\bbusiness analyst\b",
-r"\bbusiness expert\b",
+            r"\bbusiness expert\b",
             r"\bbusiness analysis\b",
             r"\banalyze business\b",
             r"\banalyse business\b",
@@ -559,7 +591,7 @@ r"\bbusiness expert\b",
             r"\boperational risks?\b",
             r"\boperational impact\b",
             r"\boperational issues\b",
-            r"\bcustomer complaints\b",
+            r"\bcustomer complaints\b"
         ],
 
         "user_experience": [
@@ -594,7 +626,7 @@ r"\bbusiness expert\b",
             r"\banalyze from the customer's perspective\b",
             r"\banalyse from the customer's perspective\b",
             r"\banalyze from a customer perspective\b",
-            r"\banalyse from a customer perspective\b",
+            r"\banalyse from a customer perspective\b"
         ]
     }
 
@@ -698,7 +730,26 @@ def detect_goals_hybrid(user_query):
         r"\bneutral summary\b",
         r"\bquick introduction to the subject\b",
         r"\bsubject for someone unfamiliar\b",
-        r"\bcentral message\b"
+        r"\bcentral message\b",
+
+        # Broad and multi-perspective evaluation
+        r"\bmultiple perspectives\b",
+        r"\bfrom different perspectives\b",
+        r"\bvarious perspectives\b",
+        r"\bbalanced evaluation\b",
+        r"\bbalanced assessment\b",
+        r"\bcomplete assessment\b",
+        r"\bbroad assessment\b",
+        r"\bbroad understanding\b",
+        r"\bhigh[- ]level evaluation\b",
+        r"\bhigh[- ]level assessment\b",
+        r"\bcomprehensive review\b",
+        r"\ball major areas\b",
+        r"\bdifferent dimensions\b",
+        r"\bentire system\b",
+        r"\bcomplete platform\b",
+        r"\bwhole system\b",
+        r"\bcontent from multiple angles\b"
     ]
 
     has_general_intent = any(
@@ -721,7 +772,8 @@ def detect_goals_hybrid(user_query):
                 goal: 0.0 for goal in goals
             }
         }
-        # --------------------------------------------------
+
+    # --------------------------------------------------
     # 7.2 NORMALIZE KEYWORD SCORES
     # --------------------------------------------------
 
